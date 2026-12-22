@@ -167,6 +167,7 @@ body.kb .gbtn:focus{outline:.16rem solid #fff;outline-offset:.12rem}
   .search-page.vk .s-side::-webkit-scrollbar{display:none}
   .search-page.vk .s-main{overflow-y:auto;scrollbar-width:none;padding:.4rem .5rem 3rem 0}
   .search-page.vk .s-main::-webkit-scrollbar{display:none}
+  .sfield {display:none!important;}
   .vkeys{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem}
   .vwide{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-top:.4rem}
   .key{height:2.7rem;border-radius:.4rem;background:rgba(255,255,255,.1);font-weight:700;font-size:1.1rem;display:grid;place-items:center;transition:background .12s}
@@ -341,7 +342,7 @@ html,*{scrollbar-width:none;-ms-overflow-style:none}
 
 /* Buscadores con botón limpiar (X) y filtro de géneros */
 .search{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
-.sfield{position:relative;display:none!important;align-items:center;width:min(42rem,100%);background:rgba(255,255,255,.08);border:.14rem solid rgba(255,255,255,.3);border-radius:.6rem}
+.sfield{position:relative;display:flex;align-items:center;width:min(42rem,100%);background:rgba(255,255,255,.08);border:.14rem solid rgba(255,255,255,.3);border-radius:.6rem}
 .sfield:focus-within{border-color:#fff}
 .sfield>.ms{margin-left:.9rem;color:#aab0c4}
 .sfield input{flex:1;width:auto;min-width:0;background:transparent;border:0;border-radius:0;outline:none;color:#fff;font:inherit;font-size:1.2rem;padding:.9rem .8rem}
