@@ -376,8 +376,8 @@ body.kb .fbtn:focus{outline:.16rem solid #fff;outline-offset:.14rem}
 /* Botón atrás "pro" (PC / TV / tablet grande): junto a los botones del detalle y al título de "Ver todo" */
 .pro-back{display:none;}/*border:.12rem solid rgba(255,255,255,.35)*/
 @media (min-width:720px) and (min-height:521px){ .pro-back{display:grid} }
-.page-head{display:flex;align-items:center;gap:1rem;margin:0;padding-top:0.8rem;}
-.page-head .s-sub{margin-bottom:-0.7rem;font-size:1rem;}
+.page-head{display:flex;align-items:center;gap:1rem;margin:0;padding:0;}
+.page-head .s-sub{margin-bottom:-0.6rem;font-size:0.9rem;}
 /* Espacio para que el borde blanco no se corte (overflow) */
 .d-full{padding:.6rem;margin:-.6rem}
 .search-page .track{margin-left:-.5rem;padding-left:.5rem;scroll-padding-left:.5rem}
