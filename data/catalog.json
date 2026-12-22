@@ -1,5 +1,5 @@
 {
-  "_comentario": "Cada título se identifica con su código IMDb (tt...). También puedes usar {\"tmdb\":123,\"type\":\"movie\"} o {\"search\":\"Título\",\"year\":2026,\"type\":\"movie\"} si aún no tienes el código IMDb.",
+  "_comentario": "Cada título se identifica con su código IMDb (tt...). También puedes usar {\"tmdb\":123,\"type\":\"movie\"} o {\"search\":\"Título\",\"year\":2026,\"type\":\"movie\"} si aún no tienes el código IMDb. \"library\": títulos que se descargan pero NO salen en el Inicio; aparecen solo en Películas/Series (Todas..., por género), Búsqueda, Ver todo y como recomendados.",
   "hero": [
     {
       "search": "Michael",
@@ -68,17 +68,7 @@
         "tt0241527",
         "tt0133093"
       ]
-    },
-    {
-      "items": [
-        "tt0418279",
-        "tt1055369",
-        "tt1399103",
-        "tt2109248",
-        "tt3371366",
-        "tt4701182",
-        "tt5090568"
-      ]
     }
-  ]
+  ],
+  "library": []
 }
