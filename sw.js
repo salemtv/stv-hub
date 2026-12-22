@@ -1,5 +1,5 @@
 /* Service Worker — sube el número de versión cuando publiques cambios en el código */
-const V = 'v7';
+const V = 'v10';
 const SHELL = 'ch-shell-' + V;
 const DATA = 'ch-data';
 const IMG = 'ch-img-v1';
