@@ -112,7 +112,7 @@ body.kb .btn:focus{outline:.2rem solid #fff;outline-offset:.24rem}
 body.kb .ibtn:focus{background:rgba(255,255,255,.2);box-shadow:0 0 0 .16rem #fff}
 
 .d-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:1.5rem 0 .8rem;text-shadow:none}
-.tab{padding:.65rem 1.5rem;border-radius:3rem;border:.14rem solid transparent;font-weight:700;font-size:1.05rem;transition:background .15s,color .15s,border-color .15s}
+.tab{padding:.65rem 1.5rem;border-radius:3rem;border:.12rem solid rgba(255,255,255,.35);font-weight:700;font-size:1.05rem;transition:background .15s,color .15s,border-color .15s}
 .tab.active{background:#eceef4;color:#0d1020;border-color:#eceef4}
 @media (hover:hover){.tab:not(.active):hover{border-color:#fff}}
 body.kb .tab:focus{outline:.16rem solid #fff;outline-offset:.14rem}
