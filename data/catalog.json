@@ -1,0 +1,73 @@
+{
+  "_comentario": "Cada título se identifica con su código IMDb (tt...). También puedes usar {\"tmdb\":123,\"type\":\"movie\"} o {\"search\":\"Título\",\"year\":2026,\"type\":\"movie\"} si aún no tienes el código IMDb.",
+  "hero": [
+    {
+      "search": "Michael",
+      "year": 2026,
+      "type": "movie"
+    },
+    {
+      "search": "Spider-Man: Brand New Day",
+      "year": 2026,
+      "type": "movie"
+    },
+    "tt15239678"
+  ],
+  "rows": [
+    {
+      "title": "Los imperdibles de hoy",
+      "top10": true,
+      "items": [
+        {
+          "search": "Michael",
+          "year": 2026,
+          "type": "movie"
+        },
+        {
+          "search": "Spider-Man: Brand New Day",
+          "year": 2026,
+          "type": "movie"
+        },
+        "tt1160419",
+        "tt15239678",
+        "tt0160127",
+        "tt0972534",
+        "tt15398776",
+        "tt1517268"
+      ]
+    },
+    {
+      "title": "Solo para ti",
+      "items": [
+        "tt0898266",
+        "tt0116695",
+        "tt3581920",
+        "tt0903747",
+        "tt1375666",
+        "tt0816692",
+        "tt0468569",
+        "tt0133093"
+      ]
+    },
+    {
+      "title": "Series que no te puedes perder",
+      "items": [
+        "tt0944947",
+        "tt11198330",
+        "tt7660850",
+        "tt7366338",
+        "tt8772296",
+        "tt0903747"
+      ]
+    },
+    {
+      "title": "Películas de culto",
+      "items": [
+        "tt0172495",
+        "tt7286456",
+        "tt0241527",
+        "tt0133093"
+      ]
+    }
+  ]
+}

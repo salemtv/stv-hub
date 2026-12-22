@@ -1,0 +1,30 @@
+{
+  "_comentario": "Los canales NO están en IMDb: se escriben a mano. Cada canal necesita id único y name. Opcionales: category (agrupa en filas), logo, poster, backdrop (URL o ruta relativa como img/hbo.png), overview, genres (lista), rating (ej. \"13+\"), year, watch (URL de la transmisión: .m3u8, .mp4, YouTube...), trailer, order (número para ordenar), carousel (true lo agrega al carrusel). Los overrides de data/overrides.json también aplican usando la clave \"ch:ID\".",
+  "channels": [
+    {
+      "id": "demo1",
+      "name": "Canal Demo 1",
+      "category": "Entretenimiento",
+      "overview": "Canal de ejemplo. Reemplaza estos datos por los de tu canal.",
+      "genres": [
+        "Variedad"
+      ],
+      "rating": "TP",
+      "logo": "",
+      "poster": "",
+      "backdrop": "",
+      "watch": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+      "order": 1
+    },
+    {
+      "id": "demo2",
+      "name": "Canal Demo 2",
+      "category": "Noticias",
+      "overview": "Segundo canal de ejemplo, sin transmisión asignada.",
+      "genres": [
+        "Noticias"
+      ],
+      "order": 2
+    }
+  ]
+}
