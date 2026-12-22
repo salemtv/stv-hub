@@ -162,7 +162,7 @@ body.kb .gbtn:focus{outline:.16rem solid #fff;outline-offset:.12rem}
 
 /* Teclado virtual (horizontal y ancho ≥ 1200px) */
 @media (min-width:1200px) and (orientation:landscape){
-  .search-page.vk{display:grid;grid-template-columns:min(23rem,28vw) 1fr;gap:2.2rem;height:100vh;min-height:0;overflow:hidden;padding-top:2.2rem;padding-bottom:0}
+  .search-page.vk{display:grid;grid-template-columns:min(20rem,28vw) 1fr;gap:2.2rem;height:100vh;min-height:0;overflow:hidden;padding-top:2.2rem;padding-bottom:0}
   .search-page.vk .s-side{overflow-y:auto;scrollbar-width:none;padding:.4rem .3rem 2rem}
   .search-page.vk .s-side::-webkit-scrollbar{display:none}
   .search-page.vk .s-main{overflow-y:auto;scrollbar-width:none;padding:.4rem .5rem 3rem 0}
@@ -305,7 +305,7 @@ html,*{scrollbar-width:none;-ms-overflow-style:none}
 #rail{background:linear-gradient(90deg,rgba(7,9,16,.82),rgba(7,9,16,.5) 70%,rgba(7,9,16,.18));border-right:0}
 #rail::after{display:none}
 .track{margin-left:var(--rail);padding-left:var(--pad);scroll-padding-left:var(--pad)}
-.seasons{margin-bottom:0.5rem;margin-left:var(--rail);padding-left:var(--pad)}
+.seasons{padding-bottom:1rem;margin-left:var(--rail);padding-left:var(--pad)}
 .search-page .track{margin-left:0;padding-left:0;scroll-padding-left:0}
 
 /* Tamaños estables (el contenido cambia, los tamaños no) */
