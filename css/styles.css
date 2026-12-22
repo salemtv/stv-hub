@@ -230,7 +230,7 @@ body.kb .p-seek:focus{outline:.16rem solid #fff;outline-offset:.2rem;border-radi
   .logo-btn img{width:2.1rem;height:2.1rem}
   .backbtn{display:grid}
   #toast{bottom:calc(5rem + env(safe-area-inset-bottom))}
-  .browse .hero-bg,.detail .hero-bg{position:relative;inset:auto;height:72vw}
+  .browse .hero-bg,.detail .hero-bg{position:relative;inset:auto;height:60vw}/*height72vw*/
   .bgimg,.detail .bgimg{width:100%;height:100%;object-position:50% 25%}
   .s1,.detail .s1{background:linear-gradient(90deg,rgba(9,11,19,.55),rgba(9,11,19,0) 60%)}
   .s2,.detail .s2{background:linear-gradient(0deg,var(--bg) 0%,rgba(9,11,19,0) 62%)}
@@ -302,7 +302,7 @@ html,*{scrollbar-width:none;-ms-overflow-style:none}
 
 /* ===================== V3.1 ===================== */
 /* Barra translúcida: debajo solo se ve el fondo del artículo; las tarjetas se recortan en el borde de la barra */
-#rail{background:linear-gradient(90deg,rgba(7,9,16,.82),rgba(7,9,16,.5) 70%,rgba(7,9,16,.18));border-right:0}
+#rail{background:linear-gradient(90deg,rgba(7,9,16,.80),rgba(7,9,16,.5) 50%,rgba(7,9,16,.00));border-right:0}
 #rail::after{display:none}
 .track{margin-left:var(--rail);padding-left:var(--pad);scroll-padding-left:var(--pad)}
 .seasons{padding-bottom:1rem;margin-left:var(--rail);padding-left:var(--pad)}
