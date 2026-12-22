@@ -305,7 +305,7 @@ html,*{scrollbar-width:none;-ms-overflow-style:none}
 #rail{background:linear-gradient(90deg,rgba(7,9,16,.82),rgba(7,9,16,.5) 70%,rgba(7,9,16,.18));border-right:0}
 #rail::after{display:none}
 .track{margin-left:var(--rail);padding-left:var(--pad);scroll-padding-left:var(--pad)}
-.seasons{margin-left:var(--rail);padding-left:var(--pad)}
+.seasons{margin-bottom:0.5rem;margin-left:var(--rail);padding-left:var(--pad)}
 .search-page .track{margin-left:0;padding-left:0;scroll-padding-left:0}
 
 /* Tamaños estables (el contenido cambia, los tamaños no) */
