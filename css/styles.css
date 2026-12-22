@@ -56,7 +56,7 @@ body.kb .nav:focus,body.kb .logo-btn:focus{background:rgba(255,255,255,.22);colo
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .logo{max-width:min(30vw,34rem);max-height:19vh;width:auto;height:auto;object-fit:contain;object-position:left;filter:drop-shadow(0 .2rem .6rem rgba(0,0,0,.5))}
 .title{font-size:3rem;font-weight:800;line-height:1.05;letter-spacing:-.01em}
-.label{font-weight:700;font-size:1.15rem;margin:1rem 0 .6rem}
+.label{font-weight:700;font-size:1.15rem;margin:0.5rem;}
 .meta{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;font-size:1.05rem;color:#eceef4;margin:1rem 0 0}
 .label + .meta{margin-top:0}
 .t10chip{background:rgba(0,0,0,.6);padding:.2rem .6rem;border-radius:.25rem;font-weight:800}
@@ -281,7 +281,7 @@ html,*{scrollbar-width:none;-ms-overflow-style:none}
 
 /* Carrusel manual */
 .hero-info{pointer-events:auto}
-.hero-cta{display:flex;align-items:center;gap:1.4rem;margin-top:1.3rem}
+.hero-cta{display:flex;align-items:center;gap:1.4rem;margin-top:1.5rem!important;}
 .dots{display:flex;align-items:center;gap:.45rem}
 .dot{width:.55rem;height:.55rem;padding:0;border-radius:1rem;background:rgba(255,255,255,.35);transition:width .25s,background .25s}
 .dot.on{width:1.5rem;background:#fff}
