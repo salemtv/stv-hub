@@ -13,7 +13,7 @@
   const S = {
     items: new Map(), byEntry: new Map(), catalog: { hero: [], rows: [] }, ov: {}, top10: new Set(),
     list: jget('cv_list', []), likes: jget('cv_likes', []),
-    synced: false, syncing: false, lq: '', seasonOf: {}, snap: {}, tok: 0, scroll: {}, focus: {}, heroId: null, key: '', nav: '',
+    synced: false, syncing: false, bg: false, phase2: false, lq: '', seasonOf: {}, snap: {}, tok: 0, scroll: {}, focus: {}, heroId: null, key: '', nav: '',
     expanded: false, row: 0, wt: 0, modes: {}, season: 1, q: '', genre: '', detailId: ''
   };
   const view = $('#view');
@@ -27,7 +27,8 @@
   const NAV = [['buscar', 'Buscar', 'search'], ['', 'Inicio', 'home'], ['series', 'Series', 'tv'], ['peliculas', 'Películas', 'theaters'], ['canales', 'Canales', 'settings_input_antenna'], ['lista', 'Mi lista', 'bookmark']];
   $('#rail').innerHTML =
     `<button id="logoBtn" class="logo-btn focusable" aria-label="Actualizar contenido" title="Actualizar contenido"><img src="icons/logo.png" alt=""></button>` +
-    `<div class="navs">${NAV.map(([h, l, i]) => `<a class="nav focusable" href="#/${h}" data-nav="${h}" aria-label="${l}" title="${l}">${ms(i)}</a>`).join('')}</div>`;
+    `<div class="navs">${NAV.map(([h, l, i]) => `<a class="nav focusable" href="#/${h}" data-nav="${h}" aria-label="${l}" title="${l}">${ms(i)}</a>`).join('')}</div>` +
+    `<div id="bgdl" class="bgdl" hidden aria-hidden="true" title="Descargando contenido…">${ms('download')}<span class="pct">0%</span></div>`;
   const logoBtn = $('#logoBtn');
   const proBack = () => `<button class="ibtn pro-back focusable" data-act="back" aria-label="Atrás">${ms('arrow_back')}</button>`;
   const backBtn = () => `<button class="backbtn focusable" data-act="back" aria-label="Atrás">${ms('arrow_back')}</button>`;
@@ -54,6 +55,7 @@
     S.ov = (await DB.get('overrides')) || {};
     S.catalog = (await DB.get('catalog')) || { hero: [], rows: [] };
     S.synced = !!(await DB.get('synced'));
+    S.phase2 = !!(await DB.get('phase2'));
     S.items = new Map(); S.byEntry = new Map();
     arr.forEach(raw => { const e = TMDB.effective(raw, S.ov); S.items.set(e.id, e); S.byEntry.set(e.entryKey, e); });
     S.top10 = new Set();
@@ -413,10 +415,13 @@
     return { y: scrollY, row: S.row, si: S.si, main: m ? m.scrollTop : 0, tracks: $$('.track').map(t => t.scrollLeft) };
   }
   function applySnap(sn) {
+    const st = $('.rows-stack');
+    if (st) st.style.transition = 'none';
     if ($('.browse')) { if (sn.row) setRow(sn.row); if (sn.si && S.slides && S.slides.length > sn.si) showSlide(sn.si); }
     $$('.track').forEach((t, i) => { if (sn.tracks[i]) { t.style.scrollBehavior = 'auto'; t.scrollLeft = sn.tracks[i]; } });
     const m = $('.s-main'); if (m) m.scrollTop = sn.main;
     scrollTo(0, sn.y);
+    if (st) { void st.offsetHeight; requestAnimationFrame(() => requestAnimationFrame(() => { st.style.transition = ''; })); }
   }
   function render(keepScroll) {
     const r = parse();
@@ -478,11 +483,13 @@
     if (!cur) { focusInitial(true); return; }
     const c = cur.getBoundingClientRect();
     const scope = $('.player') ? $$('.player .focusable') : $$('.focusable');
+    const strict = cur.matches('.card,.ep,.spill');
     let best = null, bs = Infinity;
     for (const el of scope) {
       if (el === cur || !el.getClientRects().length || el.closest('[inert]') || el.closest('[hidden]')) continue;
       const r = el.getBoundingClientRect();
       const cx = (c.left + c.right) / 2, cy = (c.top + c.bottom) / 2, rx = (r.left + r.right) / 2, ry = (r.top + r.bottom) / 2;
+      if (strict && (dir === 'left' || dir === 'right') && Math.abs(ry - cy) > c.height * .5 && !(dir === 'left' && el.closest('#rail'))) continue;
       let p, s;
       if (dir === 'right') { p = r.left - c.right; s = Math.abs(ry - cy); if (p < -c.width * .3) continue; }
       else if (dir === 'left') { p = c.left - r.right; s = Math.abs(ry - cy); if (p < -c.width * .3) continue; }
@@ -654,7 +661,7 @@
     bootProgress('Preparando tu catálogo…', 2);
     S.syncing = true; logoBtn.classList.add('spin');
     try {
-      await Sync.run({ first: true, onProgress: bootProgress });
+      await Sync.run({ first: true, phase: 'main', onProgress: bootProgress });
       await loadLocal();
       boot.classList.add('off');
       return true;
@@ -664,10 +671,11 @@
       return false;
     } finally { S.syncing = false; logoBtn.classList.remove('spin'); }
   }
-  $('#bootRetry').addEventListener('click', async () => { if (await firstSync()) render(); });
+  $('#bootRetry').addEventListener('click', async () => { if (await firstSync()) { render(); if (!S.phase2) startRest(); } });
 
   async function refresh() {
     if (S.syncing) return;
+    if (S.bg) { toast('Aún se está descargando el contenido…'); return; }
     if (!navigator.onLine) { toast('Sin conexión. Se muestra el contenido guardado.'); return; }
     S.syncing = true; logoBtn.classList.add('spin'); toast('Buscando novedades…', 0);
     try {
@@ -684,16 +692,48 @@
   }
   logoBtn.addEventListener('click', refresh);
 
+  /* ---------- Segunda parte de la descarga (segundo plano) ---------- */
+  function showBg(p) {
+    const el = $('#bgdl'); if (!el) return;
+    const v = Math.max(0, Math.min(100, Math.round(p)));
+    el.hidden = false; el.classList.remove('off');
+    el.style.setProperty('--p', v + '%');
+    $('.pct', el).textContent = v + '%';
+  }
+  function hideBg() {
+    const el = $('#bgdl'); if (!el) return;
+    el.classList.add('off');
+    setTimeout(() => { el.hidden = true; el.classList.remove('off'); }, 450);
+  }
+  async function startRest() {
+    if (S.bg || S.syncing || !navigator.onLine) return;
+    S.bg = true; showBg(0);
+    try {
+      const r = await Sync.runRest({ onProgress: (t, p) => showBg(p) });
+      S.phase2 = !!r.ok;
+      await loadLocal();
+      const n = parse().name;
+      if (n !== 'play') {
+        const it = S.items.get(S.detailId);
+        if (n !== 't') render(true);
+        else if (it && it.type === 'tv' && TMDB.seasonsOf(it).length && $('.detail') && $('.detail').dataset.eps === '0') render(true);
+      }
+    } catch (e) { /* se reintenta al abrir de nuevo */ }
+    finally { S.bg = false; hideBg(); }
+  }
+
   /* ---------- Arranque ---------- */
   async function boot() {
     if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     history.scrollRestoration = 'manual';
+    addEventListener('hashchange', () => render());
+    addEventListener('online', () => { if (!S.phase2 && S.items.size) startRest(); });
     await loadLocal();
     if (!S.synced || !S.items.size) { if (!(await firstSync())) return; }
     else $('#boot').classList.add('off');
-    addEventListener('hashchange', () => render());
     render();
+    if (!S.phase2) startRest();
   }
   boot();
 })();

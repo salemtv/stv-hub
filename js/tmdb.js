@@ -129,6 +129,7 @@
     c = c || {};
     return {
       hero: (c.hero || []).map(normalizeEntry),
+      library: (c.library || []).map(normalizeEntry),
       channels: (c.channels || []).map(ch => ({ id: String(ch.id || ''), name: ch.name || '', logo: ch.logo || '' })).filter(ch => ch.id),
       rows: (c.rows || []).map(r => ({
         title: r.title || '',
@@ -201,7 +202,7 @@
     }).filter(Boolean);
   }
 
-  async function fetchItem(entry, dicts) {
+  async function fetchItem(entry, dicts, opts = {}) {
     const ref = await resolveEntry(entry);
     if (!ref) return null;
     const append = ref.type === 'movie'
@@ -229,7 +230,9 @@
     const imdb = d.external_ids?.imdb_id || entry.imdb || '';
     const genreIds = (d.genres || []).map(g => g.id);
     let seasonsData = [];
-    if (!isMovie) {
+    const seasonNums = isMovie ? [] : (d.seasons || []).filter(s => s.season_number > 0 && (s.episode_count > 0 || s.air_date)).map(s => s.season_number);
+    const seasonsPending = !isMovie && opts.seasons === false;
+    if (!isMovie && !seasonsPending) {
       try { seasonsData = await fetchSeasons(ref.id, d.seasons); }
       catch (e) { if (e.message === 'NO_KEY' || e.message === 'BAD_KEY') throw e; }
     }
@@ -248,7 +251,7 @@
       logo: pickImage(d.images?.logos, false),
       trailer: vid ? vid.key : '',
       vote: d.vote_average || 0,
-      seasonsData
+      seasonsData, seasonsPending, seasonNums
     };
     item.hash = hash(item);
     return item;
@@ -327,5 +330,5 @@
     });
   }
 
-  window.TMDB = { hash, channelItems, fetchGenres, fetchItem, normalizeCatalog, normalizeEntry, effective, seasonsOf };
+  window.TMDB = { hash, channelItems, fetchSeasons, fetchGenres, fetchItem, normalizeCatalog, normalizeEntry, effective, seasonsOf };
 })();
