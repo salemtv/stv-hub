@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cinema Hub</title>
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Catálogo de películas y series con modo offline.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<nav id="rail" aria-label="Navegación principal"></nav>
+<main id="view"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="boot">
+  <div class="boot-in">
+    <img id="bootLogo" src="icons/logo.png" alt="">
+    <p id="bootText">Preparando tu catálogo…</p>
+    <div class="bar"><i id="bootBar"></i></div>
+    <button id="bootRetry" class="btn focusable" hidden>Reintentar</button>
+  </div>
+</div>
+<noscript>Esta aplicación necesita JavaScript.</noscript>
+<script src="js/config.js"></script>
+<script src="js/db.js"></script>
+<script src="js/tmdb.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/player.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
