@@ -386,7 +386,7 @@ body.kb .fbtn:focus{outline:.16rem solid #fff;outline-offset:.14rem}
 /* Héroe con foco: más contenido */
 .hero-info .overview.ov4{-webkit-line-clamp:4;min-height:calc(4*1.4*1.1rem);font-size:1.2rem;line-height:1.4}
 .hgenres{display:flex;flex-wrap:wrap;gap:.5rem}
-.hgenres span{padding:.3rem .9rem;border-radius:3rem;border:0;background:rgba(255,255,255,.15);font-weight:600;font-size:.95rem}
+.hgenres span{padding:.3rem .9rem;border-radius:3rem;border:0;background:white;font-weight:600;font-size:1rem;line-height:1.4;color:#0d1020;}
 .score{font-weight:700}
 
 /* Pantalla de carga: negro con la silueta del gato */
