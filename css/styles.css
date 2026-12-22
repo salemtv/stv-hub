@@ -228,7 +228,7 @@ body.kb .p-seek:focus{outline:.16rem solid #fff;outline-offset:.2rem;border-radi
   {top:auto;height:calc(3.6rem + env(safe-area-inset-bottom));width:100%;flex-direction:row;padding-bottom:env(safe-area-inset-bottom);background:rgba(8,10,18,.96);border-top:1px solid rgba(255,255,255,.08)}
   .navs{flex-direction:row;justify-content:space-around;width:100%;gap:0}
   .logo-btn{position:fixed;top:calc(.6rem + env(safe-area-inset-top));left:.7rem;transform:none;width:2.7rem;height:2.7rem;background:rgba(8,10,18,.55)}
-  .logo-btn img{width:2.1rem;height:2.1rem}
+  .logo-btn img{width:2.3rem;height:2.3rem}
   .backbtn{display:grid}
   #toast{bottom:calc(5rem + env(safe-area-inset-bottom))}
   .browse .hero-bg,.detail .hero-bg{position:relative;inset:auto;height:60vw}/*height72vw*/
@@ -268,7 +268,7 @@ html,*{scrollbar-width:none;-ms-overflow-style:none}
 .logo-btn{position:static;transform:none;flex:none;margin:0}
 .navs{margin:auto 0;flex-direction:column;justify-content:center;width:auto;gap:1.3rem}
 .nav,.logo-btn{width:3rem;height:3rem;border-radius:10rem;background:none;border:0;color:#bfc4d2}
-.logo-btn img{width:2.1rem;height:2.1rem}
+.logo-btn img{width:2.3rem;height:2.3rem}
 .nav.active{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff}
 .backbtn{left:calc(var(--rail) + .8rem);top:calc(.7rem + env(safe-area-inset-top))}
 
