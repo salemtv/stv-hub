@@ -322,7 +322,7 @@ html,*{scrollbar-width:none;-ms-overflow-style:none}
   body[data-view="canales"]{overflow:hidden;height:100vh}
   .browse .bgimg{left:0;right:auto;width:100%;height:100%;object-position:50% 20%}/*height80% y object70%*/
   .hero-info{display:flex;flex-direction:column;height:max(12rem,calc(91vh - var(--row-h) - 3.8rem))}
-  .hero-info .label{min-height:1.9rem}
+  .hero-info .label{min-height:1rem}
   .hero-info .meta{min-height:2rem}
   .hero-info .overview{min-height:calc(3*1.45*1.2rem)}
   .hero-cta{margin-top:auto}
@@ -386,7 +386,7 @@ body.kb .fbtn:focus{outline:.16rem solid #fff;outline-offset:.14rem}
 /* Héroe con foco: más contenido */
 .hero-info .overview.ov4{-webkit-line-clamp:4;min-height:calc(4*1.4*1.1rem);font-size:1.1rem;line-height:1.4}
 .hgenres{display:flex;flex-wrap:wrap;gap:.5rem}
-.hgenres span{padding:.3rem .9rem;border-radius:3rem;border:.1rem solid rgba(255,255,255,.4);background:rgba(0,0,0,.3);font-weight:600;font-size:.95rem}
+.hgenres span{padding:.3rem .9rem;border-radius:3rem;border:0;background:rgba(255,255,255,.15);font-weight:600;font-size:.95rem}
 .score{font-weight:700}
 
 /* Pantalla de carga: negro con la silueta del gato */
