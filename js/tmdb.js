@@ -251,6 +251,7 @@
       logo: pickImage(d.images?.logos, false),
       trailer: vid ? vid.key : '',
       vote: d.vote_average || 0,
+      votes: d.vote_count || 0,
       seasonsData, seasonsPending, seasonNums
     };
     item.hash = hash(item);
@@ -275,7 +276,7 @@
     const trailer = (ov.trailer !== undefined && ov.trailer !== null) ? ov.trailer : item.trailer;
     return {
       id: item.id, imdb: item.imdb, type: item.type, entryKey: item.entryKey,
-      addedAt: item.addedAt, initial: item.initial, release: item.release, vote: item.vote || 0,
+      addedAt: item.addedAt, initial: item.initial, release: String(g('release') || ''), vote: Number(g('vote')) || 0, votes: Number(g('votes')) || 0,
       ov,
       hidden: !!ov.hidden,
       title: String(g('title') || ''),
@@ -319,10 +320,10 @@
     return arr.filter(c => c && c.id && c.name).map(c => {
       const it = {
         id: 'ch:' + c.id, entryKey: 'ch:' + c.id, imdb: '', tmdb: 0, type: 'channel', manual: true,
-        title: String(c.name), overview: String(c.overview || ''), tagline: '', year: String(c.year || ''), release: '',
+        title: String(c.name), overview: String(c.overview || ''), tagline: '', year: String(c.year || ''), release: String(c.release || (c.year ? c.year + '-01-01' : '')),
         runtime: 0, seasons: 0, genreIds: [], genres: Array.isArray(c.genres) ? c.genres : [],
         rating: String(c.rating || ''), poster: c.poster || '', backdrop: c.backdrop || '', logo: c.logo || '',
-        trailer: c.trailer || '', vote: 0, seasonsData: [], category: String(c.category || ''),
+        trailer: c.trailer || '', vote: Number(c.vote) || 0, votes: Number(c.votes) || 0, seasonsData: [], category: String(c.category || ''),
         watch: c.watch || '', order: Number(c.order) || 0, carousel: c.carousel
       };
       it.hash = hash(it);

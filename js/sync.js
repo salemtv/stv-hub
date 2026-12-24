@@ -99,7 +99,7 @@
     const carOn = e => { const v = ('carousel' in e.ov && e.ov.carousel !== null) ? e.ov.carousel : e.carousel; return v !== undefined && v !== null && v !== false; };
     ['tv', 'movie', 'channel'].forEach(type => {
       const list = eff.filter(e => e.type === type && !e.hidden);
-      list.sort(type === 'channel' ? (a, b) => a.order - b.order : (a, b) => b.vote - a.vote);
+      list.sort((a, b) => (b.release || '').localeCompare(a.release || '') || a.order - b.order);
       list.slice(0, C.ROW_LIMIT).forEach(add);
       list.filter(carOn).forEach(add);
     });
@@ -198,9 +198,15 @@
     items = await DB.all();
     const urls = urlsOf(items, overrides, true);
     await cacheImages([...urls], (d, t) => onProgress('Guardando imágenes…', w1 + (100 - w1) * d / Math.max(t, 1)), true);
-    if (ok) await DB.set('phase2', true);
+    let finished = ok;
+    if (ok) { await DB.set('phase2', true); await DB.set('phase2Tries', 0); }
+    else {
+      const tries = ((await DB.get('phase2Tries')) || 0) + 1;
+      await DB.set('phase2Tries', tries);
+      if (tries >= 3) { await DB.set('phase2', true); finished = true; }
+    }
     onProgress('Listo', 100);
-    return { ok };
+    return { ok: finished };
   }
 
   window.Sync = { run, runRest };

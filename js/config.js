@@ -2,7 +2,7 @@
    CONFIGURACIÓN — edita aquí
    ============================================================ */
 window.APP_CONFIG = {
-  APP_NAME: 'SalemHub',
+  APP_NAME: 'Cinema Hub',
 
   // Pega aquí tu API Key v3 (32 caracteres) o tu "Read Access Token" v4 (empieza con eyJ...)
   TMDB_AUTH: 'eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJmZTQ2NGFmMjJmYTZhNTcxOWI5YWU2ZjUzZDc2ZTViZCIsIm5iZiI6MTc5NDI1MTM0Ny40Nywic3ViIjoiNmFmMjFhNTNlZTQyMTJkZDIyZjhmYzdjIiwic2NvcGVzIjpbImFwaV9yZWFkIl0sInZlcnNpb24iOjF9.ljq_c5qny8SMmGewfQC4km1G_dL9AgPKBF6ER6kQsBs',
