@@ -356,7 +356,7 @@ html{touch-action:manipulation}
   .s2,.detail .s2{background:linear-gradient(0deg,var(--bg) 0%,var(--bg) 50%,rgba(9,11,19,.85) 56%,rgba(9,11,19,0) 80%)}
   .hero-info{top:5vh;width:calc(100vw - var(--left) - var(--pad))}
   .logo-box{height:min(14vh,26vw)}
-  .logo-box .logo{max-width:min(35vw,34rem)}
+  .logo-box .logo{max-width:min(45vw,34rem)}/*60vw*/
   .d-top{width:calc(100vw - var(--left) - var(--pad));padding-right:0}
   .d-top .logo-box{height:min(11vh,22vw)}
 }
@@ -381,7 +381,6 @@ img{-webkit-user-drag:none;user-drag:none}
 .hero-info .meta{margin:0;min-height:0;flex-wrap:nowrap;align-items:center}
 .hero-info .overview,.hero-info .overview.ov4{margin:0;min-height:0;font-size:1.1rem;line-height:1.4;-webkit-line-clamp:4}
 .hero-info .hero-cta{margin:0!important;min-height:0;align-items:center}
-.h-genres{margin-bottom: 0.5rem;align-self:end;font-size:.95rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e6e8f0;white-space:nowrap;text-overflow:ellipsis}
 .hstats{display:flex;align-items:center;gap:1rem;font-weight:700;font-size:1.05rem;white-space:nowrap}
 .hstats .age{border:.1rem solid rgba(255,255,255,.8);border-radius:.25rem;padding:.05rem .5rem}
 .hstats .votes{color:var(--mut);font-weight:600}
@@ -416,3 +415,38 @@ img{-webkit-user-drag:none;user-drag:none}
 .ep.locked .ep-t,.ep.locked .ep-m,.ep.locked .ep-o{opacity:.55}
 .ep-lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;background:rgba(0,0,0,.5);font-weight:700;font-size:.9rem}
 .ep-lock .ms{font-size:1.6rem}
+
+
+/* ===================== V6 ===================== */
+/* 1) Teclado virtual de la búsqueda: solo horizontal y >= 1200 px (diseño original recuperado) */
+@media (min-width:1200px) and (orientation:landscape){
+  .search-page.vk{display:grid;grid-template-columns:min(20rem,28vw) 1fr;gap:2.2rem;height:100vh;min-height:0;overflow:hidden;padding-top:2.2rem;padding-bottom:0}
+  .search-page.vk .s-side{overflow-y:auto;scrollbar-width:none;padding:.4rem .3rem 2rem}
+  .search-page.vk .s-side::-webkit-scrollbar{display:none}
+  .search-page.vk .s-main{overflow-y:auto;scrollbar-width:none;padding:.4rem .5rem 3rem 0}
+  .search-page.vk .s-main::-webkit-scrollbar{display:none}
+  .vkeys{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem}
+  .vwide{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-top:.4rem}
+  .key{height:2.7rem;border-radius:.4rem;background:rgba(255,255,255,.1);font-weight:700;font-size:1.1rem;display:grid;place-items:center;transition:background .12s}
+  .key:hover{background:rgba(255,255,255,.2)}
+  body.kb .key:focus{background:#eceef4;color:#0d1020}
+  .search-page.vk .glist{flex-direction:column;flex-wrap:nowrap;gap:.1rem;margin-top:1.6rem}
+  .search-page.vk .gbtn{border:0;border-radius:.4rem;padding:.55rem .9rem;font-size:1.15rem;font-weight:700;text-align:left}
+  .search-page.vk .gbtn.on{background:rgba(255,255,255,.18);color:#fff}
+  body.kb .search-page.vk .gbtn:focus{background:#eceef4;color:#0d1020}
+  .s-q{display:flex;align-items:center;gap:.7rem;font-size:1.7rem;font-weight:800;margin-bottom:1.4rem}
+  .s-q .ph{color:#fff}
+}
+@media (min-width:1200px) and (orientation:landscape){ .search-page.vk .s-main{padding-left:.5rem} }
+
+/* 5) borde blanco de "Ver detalle" completo (el contenedor ya no lo recorta) */
+.hero-info{overflow:visible}
+.hero-info>.hero-cta{overflow:visible}
+/* 6) género dentro de .meta: el carrusel queda con 5 casillas */
+.hero-info{grid-template-rows:minmax(0,1.2fr) 1.7rem 2.3rem minmax(0,1fr) 3.6rem}
+.meta .h-genres{font-size:inherit;font-weight:600;letter-spacing:normal;text-transform:none;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* 4) recorte de texto exacto (la altura máxima la fija app.js según las líneas configuradas) */
+.hero-info .overview{align-self:start}
+/* 7) táctil/TV: sin rebote de página y transformaciones aceleradas */
+html,body{overscroll-behavior:none}
+.rows-stack{will-change:transform}
