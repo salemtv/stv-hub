@@ -19,6 +19,7 @@
   const view = $('#view');
   const isDesk = () => true; // una sola versión (pro) para todos los dispositivos
   const isTouch = () => matchMedia('(hover:none)').matches;
+  const vkMQ = matchMedia('(min-width:1200px) and (orientation:landscape)');
   document.title = C.APP_NAME;
 
   /* ---------- Rail ---------- */
@@ -88,6 +89,10 @@
       .map(x => ({ x, s: x.genres.filter(n => g.has(n)).length + (x.type === it.type ? .5 : 0) + (it.category && x.category === it.category ? 1 : 0) }))
       .filter(o => o.s >= 1).sort((a, b) => b.s - a.s || b.x.vote - a.x.vote).slice(0, 20).map(o => o.x);
   }
+  /* Enlace de reproducción: siempre abre el panel de reproducción (#/play/...) */
+  function playLink(it, s, e, trailer) {
+    return `href="#/play/${encodeURIComponent(it.id)}${trailer ? '/trailer' : (s && e ? `/${s}x${e}` : '')}"`;
+  }
   function resolveSource(it, s, e) {
     if (s && e) {
       const se = TMDB.seasonsOf(it).find(x => x.n === s);
@@ -126,7 +131,7 @@
       (ok ? ms('play_arrow', 'fill ep-play') : `<span class="ep-lock">${ms('lock')}<span>No disponible</span></span>`) + '</span>' +
       `<span class="ep-t">${esc(e.title)}</span><span class="ep-m">${e.runtime ? fmtRun(e.runtime) : ''}</span><span class="ep-o">${esc(e.overview)}</span>`;
     const at = `data-id="${esc(it.id)}" data-ep="${e.s}x${e.n}"`;
-    return ok ? `<a class="ep focusable" href="#/play/${encodeURIComponent(it.id)}/${e.s}x${e.n}" ${at}>${body}</a>`
+    return ok ? `<a class="ep focusable" ${playLink(it, e.s, e.n)} ${at}>${body}</a>`
       : `<button class="ep locked focusable" data-act="locked" aria-disabled="true" ${at}>${body}</button>`;
   }
   function titleBlock(it) {
@@ -187,9 +192,19 @@
     return `<div class="votes-line"><span class="score">★ ${it.vote.toFixed(1)}</span>` +
       (it.votes > 0 ? `<span class="votes">${it.votes.toLocaleString('es-MX')} votos</span>` : '') + '</div>';
   }
+  /* Recorte exacto: la altura máxima del texto = líneas configuradas en CSS (-webkit-line-clamp), así no se ve el resto bajo los "..." */
+  function fixClamp(root) {
+    $$('.hero-info .overview', root || document).forEach(p => {
+      const cs = getComputedStyle(p);
+      const n = parseInt(cs.getPropertyValue('-webkit-line-clamp'), 10);
+      if (!n) { p.style.maxHeight = ''; return; }
+      const fs = parseFloat(cs.fontSize) || 16;
+      p.style.maxHeight = Math.ceil(n * (parseFloat(cs.lineHeight) || fs * 1.2)) + 'px';
+    });
+  }
   function heroHtml(it, preview) {
     const l = labelOf(it), n = S.slides.length;
-    const top = `<div class="h-genres">${it.genres.slice(0, 1).map(g => esc(g)).join('')}</div>`;
+    const gen = it.genres[0] ? `<span class="h-genres">${esc(it.genres[0])}</span>` : '';
     let bottom;
     if (preview) {
       const st = [];
@@ -201,7 +216,7 @@
       bottom = `<div class="hero-cta"><a class="btn primary focusable hero-btn" href="#/t/${encodeURIComponent(it.id)}">${ms('info')}<span>Ver Detalle</span></a>` +
         (n > 1 ? `<div class="dots">${S.slides.map((x, i) => `<button class="dot${i === S.si ? ' on' : ''}" data-act="slide" data-i="${i}" aria-label="Diapositiva ${i + 1}"></button>`).join('')}</div>` : '') + '</div>';
     }
-    return top + titleBlock(it) + `<div class="label">${l ? esc(l) : ''}</div><div class="meta">${meta(it, !!preview, !!preview)}</div>` +
+    return titleBlock(it) + `<div class="label">${l ? esc(l) : ''}</div><div class="meta">${meta(it, !!preview, !!preview)}${gen}</div>` +
       `<p class="overview">${esc(it.overview)}</p>` + bottom;
   }
   function showSlide(i, fromUser) {
@@ -213,6 +228,7 @@
     S.heroId = it.id;
     swapBg(wrap, it.backdrop);
     info.innerHTML = heroHtml(it);
+    fixClamp(info);
     info.classList.remove('in'); void info.offsetWidth; info.classList.add('in');
     if (hadFocus) { const b = $('.hero-btn'); if (b) b.focus({ preventScroll: true }); }
     if (fromUser) startRot();
@@ -228,6 +244,7 @@
     S.preview = it.id; clearInterval(S.rot);
     swapBg(wrap, it.backdrop);
     info.innerHTML = heroHtml(it, true);
+    fixClamp(info);
     info.classList.remove('in'); void info.offsetWidth; info.classList.add('in');
   }
   function endPreview() {
@@ -273,7 +290,7 @@
     if (!rows.length) { view.innerHTML = emptyState(kind === 'channels' ? 'Aún no hay canales. Agrégalos a mano en data/channels.json.' : 'No hay títulos en esta sección.'); return; }
     S.slides = carouselList(kind); S.si = 0;
     view.innerHTML = `<section class="browse"><div class="hero-bg"><div class="shade s1"></div><div class="shade s2"></div></div>` +
-      `<button id="heroX" class="hero-x" hidden aria-label="Cerrar selección">${ms('close')}</button><div class="hero-info"></div><div class="rows"><div class="rows-stack">${rows.map(rowHtml).join('')}</div></div></section>`;
+      `<button id="heroX" class="hero-x" hidden aria-label="Cerrar selección">${ms('close')}</button><div class="hero-info"></div><div class="rows" id="rows"><div class="rows-stack">${rows.map(rowHtml).join('')}</div></div></section>`;
     const vp = $('.rows'); vp.addEventListener('scroll', () => { vp.scrollTop = 0; vp.scrollLeft = 0; });
     fitRows();
     const m = S.focus[S.key];
@@ -291,7 +308,7 @@
     const cont = !!(last && ss.some(s => s.n === last.s && s.episodes.some(x => x.n === last.e)) && resolveSource(it, last.s, last.e));
     const fe = cont ? last : first;
     const canWatch = resolveSource(it, fe && fe.s, fe && fe.e);
-    const watchHref = `#/play/${encodeURIComponent(it.id)}` + (fe ? `/${fe.s}x${fe.e}` : '');
+    const watchLink = playLink(it, fe && fe.s, fe && fe.e);
     view.innerHTML =
       `<section class="detail" data-mode="info" data-eps="${ss.length ? 1 : 0}"><div class="hero-bg"><div class="shade s1"></div><div class="shade s2"></div></div>` +
       `<div class="d-main"><div class="d-top">${titleBlock(it)}<div class="d-full">` +
@@ -301,10 +318,10 @@
       (it.genres.length ? `<div class="genres">${esc(genreText(it.genres))}</div>` : '') +
       (it.vote > 0 ? votesLine(it) : '') +
       `<div class="actions">${proBack()}` +
-      (canWatch ? `<a class="btn primary focusable" href="${watchHref}">${ms('play_arrow', 'fill')}<span>${cont ? `Continuar T${fe.s} E${fe.e}` : fe ? `Ver T${fe.s} E${fe.e}` : it.type === 'channel' ? 'Ver en vivo' : 'Ver ahora'}</span></a>` :
+      (canWatch ? `<a class="btn primary focusable" ${watchLink}>${ms('play_arrow', 'fill')}<span>${cont ? `Continuar T${fe.s} E${fe.e}` : fe ? `Ver T${fe.s} E${fe.e}` : it.type === 'channel' ? 'Ver en vivo' : 'Ver ahora'}</span></a>` :
         `<button class="btn primary locked focusable" data-act="locked" aria-disabled="true">${ms('lock')}<span>No disponible</span></button>`) +
       `<button class="ibtn focusable" data-act="list" aria-label="Mi lista"></button>` +
-      (it.trailer ? `<a class="ibtn focusable" href="#/play/${encodeURIComponent(it.id)}/trailer" aria-label="Tráiler">${ms('movie')}</a>` : '') +
+      (it.trailer ? `<a class="ibtn focusable" ${playLink(it, 0, 0, true)} aria-label="Tráiler">${ms('movie')}</a>` : '') +
       `</div></div></div>` +
       `<div class="d-tabs">` + (ss.length ? `<button class="tab focusable" data-act="tab" data-tab="episodes" data-l="Episodios" data-c="Cerrar episodios">Episodios</button>` : '') +
       (rel.length ? `<button class="tab focusable" data-act="tab" data-tab="related" data-l="Quizá también te guste" data-c="Cerrar recomendaciones">Quizá también te guste</button>` : '') + `</div>` +
@@ -405,7 +422,7 @@
       `<button class="sclear focusable" data-act="sclear" data-t="${t}" aria-label="Limpiar"${val ? '' : ' hidden'}>${ms('close')}</button></div>`;
   }
   function renderSearch() {
-    const vk = false; // sin teclado virtual: siempre el campo de búsqueda
+    const vk = vkMQ.matches; // teclado virtual solo en horizontal y >= 1200 px
     const cnt = new Map(); visible().forEach(x => x.genres.forEach(g => cnt.set(g, (cnt.get(g) || 0) + 1)));
     const genres = [...cnt].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'es')).map(g => g[0]);
     const gbtns = genres.map(g => `<button class="gbtn focusable" data-act="genre" data-g="${esc(g)}">${esc(g)}<span class="gx">${ms('close')}</span></button>`).join('');
@@ -444,6 +461,9 @@
     if (t) list = list.filter(x => norm([x.title, x.genres.join(' '), x.year, x.imdb].join(' ')).includes(t));
     res.innerHTML = (S.genre ? `<h2 class="s-g">${esc(S.genre)}</h2>` : '') + (list.length ? `<div class="grid">${list.map(x => card(x)).join('')}</div>` : '<p class="empty">Sin resultados. Prueba con otro título o género.</p>');
   }
+
+  const onVk = () => { if (parse().name === 'buscar') renderSearch(); };
+  if (vkMQ.addEventListener) vkMQ.addEventListener('change', onVk); else if (vkMQ.addListener) vkMQ.addListener(onVk);
 
   function renderList() {
     view.innerHTML = `<section class="page"><div class="search">${sfield('lq', S.lq, 'list', 'Buscar en mi lista')}</div><div id="lres"></div></section>`;
@@ -579,7 +599,33 @@
     if (r.name === 't' || r.name === 'play' || r.name === 'todo') { if (history.length > 1) history.back(); else location.hash = r.name === 'play' ? '#/t/' + encodeURIComponent(r.id) : '#/'; }
     else if (r.name !== 'home') location.hash = '#/';
   }
-  const DIRS = { ArrowRight: 'right', ArrowLeft: 'left', ArrowUp: 'up', ArrowDown: 'down', 39: 'right', 37: 'left', 38: 'up', 40: 'down' };
+  /* Navegación vertical entre categorías: usa el contenedor de filas (.row) directamente, sin depender de la geometría (clave en TV) */
+  function moveVert(dir) {
+    const a = document.activeElement;
+    if (!a || !a.classList || !$('.browse')) return false;
+    if (a.classList.contains('hero-btn')) {
+      if (dir !== 'down') return false;
+      const row = $$('.row')[S.row]; if (!row) return false;
+      const all = [...row.querySelectorAll('.focusable')];
+      const c = all.find(x => !x.classList.contains('gone') && !x.classList.contains('under')) || all[0];
+      if (!c) return false;
+      c.focus({ preventScroll: true }); vis(c); return true;
+    }
+    const row = a.closest('.row');
+    if (!row || !a.matches('.card')) return false;
+    const rows = $$('.row'), j = rows.indexOf(row) + (dir === 'down' ? 1 : -1);
+    if (j >= rows.length) return true;   // última categoría: se queda
+    if (j < 0) return false;             // primera categoría hacia arriba: botón del carrusel
+    const ar = a.getBoundingClientRect(), cx = ar.left + ar.width / 2;
+    let best = null, bd = Infinity;
+    rows[j].querySelectorAll('.focusable').forEach(el => {
+      const r = el.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - cx);
+      if (d < bd) { bd = d; best = el; }
+    });
+    if (!best) return false;
+    best.focus({ preventScroll: true }); vis(best); return true;
+  }
+  const DIRS = { ArrowRight: 'right', ArrowLeft: 'left', ArrowUp: 'up', ArrowDown: 'down', Right: 'right', Left: 'left', Up: 'up', Down: 'down', 39: 'right', 37: 'left', 38: 'up', 40: 'down' };
   addEventListener('keydown', e => {
     if (Player.active() && Player.key(e)) { e.preventDefault(); return; }
     const inInput = e.target && e.target.tagName === 'INPUT' && e.target.type !== 'range';
@@ -588,7 +634,7 @@
       if (/^[\p{L}\p{N}]$/u.test(e.key)) { S.q += e.key.toLowerCase(); paintSearch(); e.preventDefault(); return; }
       if (e.key === 'Backspace' && S.q) { S.q = S.q.slice(0, -1); paintSearch(); e.preventDefault(); return; }
     }
-    const dir = DIRS[e.key] || DIRS[e.keyCode];
+    const dir = DIRS[e.key] || DIRS[e.code] || DIRS[e.keyCode || e.which];
     if (dir) {
       if (inInput && (dir === 'left' || dir === 'right')) return;
       const ae = document.activeElement;
@@ -597,10 +643,12 @@
         if (dir === 'right') showSlide(S.si + 1, true); else if (S.si > 0) showSlide(S.si - 1, true); else move('left');
         return;
       }
-      document.body.classList.add('kb'); e.preventDefault(); move(dir); return;
+      document.body.classList.add('kb'); e.preventDefault();
+      if ((dir === 'up' || dir === 'down') && moveVert(dir)) return;
+      move(dir); return;
     }
     if (e.key === 'Enter' || e.key === 'Tab') document.body.classList.add('kb');
-    const back = e.key === 'Escape' || e.key === 'BrowserBack' || e.key === 'GoBack' || e.keyCode === 10009 || e.keyCode === 461 || (e.key === 'Backspace' && !inInput);
+    const back = e.key === 'Escape' || e.key === 'BrowserBack' || e.key === 'GoBack' || e.key === 'XF86Back' || e.keyCode === 10009 || e.keyCode === 461 || (e.key === 'Backspace' && !inInput);
     if (back) { e.preventDefault(); goBack(); }
   });
   /* Táctil: mantener presionada una tarjeta activa el "modo borde blanco": cada toque selecciona un título
@@ -680,7 +728,7 @@
       tr.scrollBy({ left: (e.deltaX > 0 ? 1 : -1) * step, behavior: 'smooth' });
       return;
     }
-    if (!e.target.closest('.rows') || !isDesk() || !$('.browse')) return;
+    if (!$('.browse')) return;
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     e.preventDefault();
     const now = Date.now();
@@ -694,13 +742,42 @@
     const t = e.changedTouches[0], dx = t.clientX - hx0, dy = t.clientY - hy0; hx0 = null;
     if (!S.preview && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) showSlide(S.si + (dx < 0 ? 1 : -1), true);
   }, { passive: true });
-  let ty0 = null, tx0 = 0;
-  view.addEventListener('touchstart', e => { if (!e.target.closest('.rows') || !isDesk()) return; ty0 = e.touches[0].clientY; tx0 = e.touches[0].clientX; }, { passive: true });
-  view.addEventListener('touchend', e => {
-    if (ty0 == null) return;
-    const t = e.changedTouches[0], dy = t.clientY - ty0, dx = t.clientX - tx0; ty0 = null;
-    if (Math.abs(dy) > 40 && Math.abs(dy) > Math.abs(dx) * 1.3) setRow(S.row + (dy < 0 ? 1 : -1));
+  /* Táctil: deslizar arriba/abajo en CUALQUIER parte de la pantalla de categorías (carrusel incluido) mueve las categorías.
+     La fila sigue al dedo y al soltar se acomoda en una fila; los gestos horizontales siguen siendo de los carruseles. */
+  let tg = null;
+  document.addEventListener('touchstart', e => {
+    tg = null;
+    if (!$('.browse') || e.touches.length !== 1) return;
+    if (e.target.closest && e.target.closest('input,textarea,.hero-x')) return;
+    const t = e.touches[0], row = $('.row');
+    tg = { x: t.clientX, y: t.clientY, dy: 0, axis: '', base: S.row, t0: Date.now(), st: $('.rows-stack'), rh: row ? row.offsetHeight : 0 };
   }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!tg) return;
+    const t = e.touches[0], dx = t.clientX - tg.x, dy = t.clientY - tg.y;
+    if (!tg.axis) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      tg.axis = Math.abs(dy) > Math.abs(dx) * 1.2 ? 'y' : 'x';
+      if (tg.axis === 'y' && tg.st) tg.st.style.transition = 'none';
+    }
+    if (tg.axis !== 'y' || !tg.st || !tg.rh) return;
+    if (e.cancelable) e.preventDefault();
+    tg.dy = dy;
+    const max = Math.max(0, $$('.row', tg.st).length - (S.n || 1)) * tg.rh;
+    let off = tg.base * tg.rh - dy;
+    if (off < 0) off *= 0.35; else if (off > max) off = max + (off - max) * 0.35;
+    tg.st.style.transform = `translateY(${-off}px)`;
+  }, { passive: false });
+  const tEnd = () => {
+    const g = tg; tg = null;
+    if (!g || g.axis !== 'y' || !g.st) return;
+    const v = Math.abs(g.dy) / Math.max(Date.now() - g.t0, 1);
+    const step = (Math.abs(g.dy) > g.rh * 0.22 || (v > 0.5 && Math.abs(g.dy) > 24)) ? (g.dy < 0 ? 1 : -1) : 0;
+    g.st.style.transition = ''; g.st.style.transform = '';
+    setRow(g.base + step);
+  };
+  document.addEventListener('touchend', tEnd, { passive: true });
+  document.addEventListener('touchcancel', tEnd, { passive: true });
 
   /* ---------- Acciones ---------- */
   view.addEventListener('click', e => {
@@ -751,16 +828,26 @@
   const refreshUnder = () => $$('.track').forEach(markUnder);
   view.addEventListener('scroll', e => { const t = e.target; if (t && t.classList && t.classList.contains('track')) markUnder(t); }, true);
   new MutationObserver(() => { cancelAnimationFrame(S.uf); S.uf = requestAnimationFrame(refreshUnder); }).observe(view, { childList: true, subtree: true });
-  addEventListener('resize', () => { refreshUnder(); fitRows(); });
+  addEventListener('resize', () => { refreshUnder(); fitRows(); fixClamp(); });
 
-  /* Pantalla completa al primer clic / tecla (como una app) */
-  let fsOut = 0;
-  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) fsOut = Date.now(); });
+  /* Pantalla completa al primer clic / tecla (como una app). Solo se solicita si de verdad hace falta. */
+  let fsOut = 0, fsTry = 0;
+  function isFull() {
+    if (document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement) return true;
+    try { if (matchMedia('(display-mode: fullscreen)').matches) return true; } catch (e) {}
+    if (navigator.standalone) return true;
+    // navegador a pantalla completa (F11, TV, modo quiosco): la ventana ocupa toda la pantalla
+    return Math.abs(innerWidth - screen.width) <= 2 && Math.abs(innerHeight - screen.height) <= 2;
+  }
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(t => document.addEventListener(t, () => { if (!isFull()) fsOut = Date.now(); }));
   function goFull() {
-    if (document.fullscreenElement || Date.now() - fsOut < 1500) return;
+    const now = Date.now();
+    if (isFull() || now - fsOut < 1500 || now - fsTry < 4000) return;
     const el = document.documentElement;
-    const f = el.requestFullscreen || el.webkitRequestFullscreen;
-    if (f) { try { const r = f.call(el, { navigationUI: 'hide' }); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
+    const f = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+    if (!f) return;
+    fsTry = now;
+    try { const r = f.call(el, { navigationUI: 'hide' }); if (r && r.catch) r.catch(() => {}); } catch (e) {}
   }
   document.addEventListener('click', goFull, true);
   document.addEventListener('touchend', goFull, { capture: true, passive: true });

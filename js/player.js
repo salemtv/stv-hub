@@ -30,11 +30,13 @@
 
   function open(root, { title, rating, src, onBack }) {
     close();
-    const k = classify(src);
+    const own = C.PLAYER_ENABLED !== false;   // false: solo el panel + el video externo incrustado
+    let k = classify(src);
+    if (!own && k.kind !== 'iframe') k = { kind: 'iframe', url: k.url, raw: k.raw };
     const video = k.kind !== 'iframe';
     root.innerHTML =
       `<section class="player${video ? '' : ' is-frame'}">` +
-      `<div class="p-stage"></div><div class="p-spin"></div>` +
+      `<div class="p-stage"></div>${own ? '<div class="p-spin"></div>' : ''}` +
       (video ? '' : '<div class="p-hot"></div>') +
       `<div class="p-top"><button class="pbtn focusable" data-p="back" aria-label="Atrás">${ms('arrow_back')}</button>` +
       (rating ? `<div class="p-age">${esc(rating)}</div>` : '') +
@@ -50,7 +52,7 @@
         `<button class="pbtn focusable" data-p="full" aria-label="Pantalla completa">${ms('fullscreen')}</button></div></div>` : '') +
       '</section>';
     const el = root.querySelector('.player');
-    cur = { el, k, onBack, hls: null, idleT: 0, ytPlay: true, seeking: false, src };
+    cur = { el, k, onBack, own, hls: null, idleT: 0, ytPlay: true, seeking: false, src };
     el.addEventListener('click', onClick);
     el.addEventListener('pointermove', showUi);
     el.addEventListener('pointerdown', showUi);
@@ -131,6 +133,7 @@
     mount(at);
   }
   function toggle() {
+    if (cur && !cur.own) return;
     const v = vid();
     if (v) { if (v.paused) v.play().catch(() => {}); else v.pause(); }
     else if (cur && cur.k.yt) {
