@@ -1,6 +1,6 @@
 # Mejoras
 
-0. Revisando en todas las versiones por dispositivo ya no se encontró el buscador con teclas que ya teniamos, esto debe estar disponible solo para la version de tamaño que habiamos puesto.
+1. Revisando en todas las versiones por dispositivo ya no se encontró el buscador con teclas que ya teniamos, esto debe estar disponible solo para la version de tamaño que habiamos puesto, vuelve a considerar e implementar dl teclado virtual para versiones superiores como lo teniamos dividido.
 1. En dispositivos que aceptan de entrada el full screen o sea TV o algunos navegadores, ya no hace falta vilver a entrar a fullscren, se hace un pequeño parpadeo, no deberia pasar eso, debería identificar si ya esta en fullscreen en esos dispositivos y quedarse en fullscreen en defecto, sin necesidad de volver a entrar.
 2. En TV no identifica cuando tenemos que bajar (tecla abajo) y no cambia el scroll entre categorias. arreglarlo.
 3. El apartado del .overview (descripción de articulos en carruseles manuales y automatico) actualmente tiene una propiedad con line-champ:, tenemos un problema ya que se muestra el corte, se posiciona los 3 puntos pero sigue apareciendo abajo el restante de texto, no deberia suceder eso y deberia funcionar correctamente, arreglalo, en dispositivos ya esta cuantas lineas se muestran solo falta cumplir que se oculte las demas lineas..
