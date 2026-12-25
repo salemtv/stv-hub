@@ -449,3 +449,12 @@ img{-webkit-user-drag:none;user-drag:none}
 /* 7) táctil/TV: sin rebote de página y transformaciones aceleradas */
 html,body{overscroll-behavior:none}
 .rows-stack{will-change:transform}
+
+
+/* ===================== V6.3: final de las filas ===================== */
+/* el último elemento (también "+N Ver todo") es un punto de ajuste alineado al final, con su margen derecho */
+.track{scroll-padding-right:var(--pad)}
+.track>:last-child{scroll-snap-align:end}
+/* la tarjeta seleccionada nunca se atenúa */
+body.kb .card:focus,.card.sel{opacity:1!important}
+
