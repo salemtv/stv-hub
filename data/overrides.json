@@ -1,13 +1,23 @@
 {
-  "_comentario": "Todo lo que pongas aquí tiene prioridad sobre la API de TMDB. La clave es el código IMDb (tt...) del título. Un valor vacío (\"\" o []) oculta ese dato. Si no escribes un campo, se usa el de la API.",
-  "_campos": "title, overview, tagline, year, runtime (minutos), seasons, genres (lista), rating (ej. \"13+\"), poster, backdrop, logo (URL, ruta relativa como img/mi.jpg, o ruta TMDB como /abc.jpg), badge (\"Nuevo\", \"Recién añadido\" o \"\"), label (\"Estreno\" o \"\"), top10 (true/false), ad (true/false), trailer (clave de YouTube o URL), watch (URL del botón Ver ahora), hidden (true para ocultar el título), episodes (series: {\"1x1\": \"URL\" o {watch,title,overview,runtime,still}}), carousel (true o un número de orden: lo agrega al carrusel superior)",
-  "tt1160419": {
-    "badge": "Nuevo"
-  },
-  "tt11198330": {
-    "carousel": true
-  },
+
+
+"tt1160419": {
+"badge": "Por estrenar"
+},
+"tt11198330": {
+"carousel": true
+},
 "tt22084616": {
+"_title": "Spider-man: Brand new day",
 "watch": "https://vimeos.net/embed-ymt48z3cajt0.html"
+},
+"tt11378946": {
+"_title": "Michael",
+"watch": "https://vimeos.net/embed-85qzksqyf42k.html"
+},
+"tt15398776" {
+"watch": "https://vimeos.net/embed-klxgsdzm21sx.html"
 }
+
+
 }
