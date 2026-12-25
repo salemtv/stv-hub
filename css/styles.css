@@ -166,6 +166,12 @@ body.kb .gbtn:focus{outline:.16rem solid #fff;outline-offset:.12rem}
 .search-page:not(.vk) .vkeys,.search-page:not(.vk) .vwide{display:none}
 
 /* ---------- Reproductor ---------- */
+@media (orientation:portrait){
+  .p-stage{display:flex;align-items:center;justify-content:center}
+  .p-stage video{margin: 0 auto;width:100%;height:auto;max-height:100%}
+  .p-stage iframe{margin: 0 auto;width:100%;height:auto!important;aspect-ratio:16 / 9;max-height:100%}
+}
+
 .player{position:fixed;inset:0;z-index:60;background:#000;color:#fff}
 .p-stage{position:absolute;inset:0}
 .p-stage video,.p-stage iframe{width:100%;height:100%;border:0;background:#000;object-fit:contain}
