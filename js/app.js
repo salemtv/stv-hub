@@ -548,16 +548,34 @@
     el = el || $('.d-full .btn') || $('.d-full .ibtn:not(.pro-back)') || $('.search-page.vk .key') || $('.hero-btn') || $('.card') || $('#q') || $('.nav.active');
     if (el) { el.focus({ preventScroll: true }); vis(el); }
   }
+  /* Alineación horizontal determinista de las filas: calcula posiciones absolutas (no depende de animaciones en curso
+     ni de cómo ajuste el scroll-snap), así la última tarjeta —incluida "+N Ver todo"— siempre queda 100% visible con su margen final. */
+  function alignTrack(tr, el) {
+    const cs = getComputedStyle(tr);
+    const lp = parseFloat(cs.paddingLeft) || 0, rp = parseFloat(cs.paddingRight) || 0;
+    const a = tr.getBoundingClientRect(), b = el.getBoundingClientRect();
+    const now = Date.now();
+    const base = (tr._tx !== undefined && now - tr._tt < 700) ? tr._tx : tr.scrollLeft;   // posición a la que ya va el scroll
+    const x = tr.scrollLeft + (b.left - a.left);                                          // posición del elemento dentro de la fila
+    const view = tr.clientWidth, max = Math.max(0, tr.scrollWidth - view);
+    const step = b.width + (parseFloat(cs.columnGap) || 0);
+    let target = null;
+    if (x - base < lp - 2) target = x - lp;
+    else if (x - base + b.width > view - rp + 1) target = Math.ceil((x + b.width + rp - view) / step - 0.001) * step;
+    if (target === null) return;
+    target = Math.max(0, Math.min(max, Math.round(target)));
+    tr._tx = target; tr._tt = now;
+    tr.scrollTo({ left: target, behavior: 'smooth' });
+  }
   function vis(el) {
     const tr = el.closest('.track,.seasons');
     if (tr) {
-      const a = tr.getBoundingClientRect(), b = el.getBoundingClientRect(), cs = getComputedStyle(tr);
-      const lp = parseFloat(cs.paddingLeft) || 0, rp = parseFloat(cs.paddingRight) || 0;
-      const step = b.width + (parseFloat(cs.columnGap) || 0);
-      if (b.left < a.left + lp - 2) tr.scrollBy({ left: b.left - a.left - lp, behavior: 'smooth' });
-      else if (b.right > a.right - rp) {
-        const need = b.right - (a.right - rp);
-        tr.scrollBy({ left: tr.classList.contains('track') ? Math.ceil(need / step) * step : need, behavior: 'smooth' });
+      if (tr.classList.contains('track')) alignTrack(tr, el);
+      else {
+        const cs = getComputedStyle(tr), a = tr.getBoundingClientRect(), b = el.getBoundingClientRect();
+        const lp = parseFloat(cs.paddingLeft) || 0, rp = parseFloat(cs.paddingRight) || 0;
+        if (b.left < a.left + lp - 2) tr.scrollBy({ left: b.left - a.left - lp, behavior: 'smooth' });
+        else if (b.right > a.right - rp) tr.scrollBy({ left: b.right - a.right + rp, behavior: 'smooth' });
       }
     }
     const row = el.closest('.row');
