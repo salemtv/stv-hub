@@ -716,25 +716,35 @@
   }, true);
 
   /* Scroll mecanizado por filas: el carrusel superior nunca se tapa */
-  view.addEventListener('wheel', e => {
+  /* Rueda del mouse / trackpad en TODA la pantalla (la escucha va en window, no en un contenedor):
+     da igual dónde esté el cursor o dónde se hizo clic. Un movimiento de rueda = una categoría. */
+  let wacc = 0, wlast = 0;
+  window.addEventListener('wheel', e => {
+    if (e.ctrlKey) return;                                   // el zoom está bloqueado por otro listener
+    const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
+    const dx = e.deltaX * k, dy = e.deltaY * k;
     const tr = e.target.closest && e.target.closest('.track');
-    if (tr && Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+    if (tr && Math.abs(dx) > Math.abs(dy)) {                  // horizontal sobre un carrusel: una tarjeta por gesto
       e.preventDefault();
       const now = Date.now();
-      if (now - S.wx < 260 || Math.abs(e.deltaX) < 8) return;
+      if (now - S.wx < 260 || Math.abs(dx) < 8) return;
       S.wx = now;
       const c = tr.firstElementChild; if (!c) return;
       const step = c.getBoundingClientRect().width + (parseFloat(getComputedStyle(tr).columnGap) || 0);
-      tr.scrollBy({ left: (e.deltaX > 0 ? 1 : -1) * step, behavior: 'smooth' });
+      tr.scrollBy({ left: (dx > 0 ? 1 : -1) * step, behavior: 'smooth' });
       return;
     }
-    if (!$('.browse')) return;
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (!$('.browse') || Math.abs(dx) > Math.abs(dy)) return;
     e.preventDefault();
     const now = Date.now();
-    if (now - S.wt < 380 || Math.abs(e.deltaY) < 8) return;
-    S.wt = now; setRow(S.row + (e.deltaY > 0 ? 1 : -1));
+    if (now - S.wt < 380) { wacc = 0; wlast = now; return; } // ignora la inercia del trackpad
+    if (now - wlast > 160 || (wacc && Math.sign(wacc) !== Math.sign(dy))) wacc = 0;
+    wlast = now; wacc += dy;
+    if (Math.abs(wacc) < 40) return;
+    S.wt = now; wacc = 0;
+    setRow(S.row + (dy > 0 ? 1 : -1));
   }, { passive: false });
+
   let hx0 = null, hy0 = 0;
   view.addEventListener('touchstart', e => { if (!e.target.closest('.hero-info')) return; hx0 = e.touches[0].clientX; hy0 = e.touches[0].clientY; }, { passive: true });
   view.addEventListener('touchend', e => {
