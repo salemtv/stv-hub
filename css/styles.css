@@ -420,7 +420,7 @@ img{-webkit-user-drag:none;user-drag:none}
 /* ===================== V6 ===================== */
 /* 1) Teclado virtual de la búsqueda: solo horizontal y >= 1200 px (diseño original recuperado) */
 @media (min-width:1200px) and (orientation:landscape){
-  .search-page.vk{display:grid;grid-template-columns:min(20rem,28vw) 1fr;gap:2.2rem;height:100vh;min-height:0;overflow:hidden;padding-top:2.2rem;padding-bottom:0}
+  .search-page.vk{display:grid;grid-template-columns:min(20rem,28vw) 1fr;gap:2rem;height:100vh;min-height:0;overflow:hidden;padding-top:1rem;padding-bottom:0}
   .search-page.vk .s-side{overflow-y:auto;scrollbar-width:none;padding:.4rem .3rem 2rem}
   .search-page.vk .s-side::-webkit-scrollbar{display:none}
   .search-page.vk .s-main{overflow-y:auto;scrollbar-width:none;padding:.4rem .5rem 3rem 0}
