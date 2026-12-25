@@ -431,7 +431,7 @@
       (vk ? `<div class="vkeys">${keys}</div><div class="vwide"><button class="key focusable" data-k="BACK" aria-label="Borrar">${ms('backspace')}</button><button class="key focusable" data-k="SPACE" aria-label="Espacio">${ms('space_bar')}</button><button class="key focusable" data-k="CLEAR" aria-label="Limpiar">${ms('delete')}</button></div><div class="glist">${gbtns}</div>` : '') +
       `</aside><div class="s-main">` +
       (vk ? `<h1 class="s-q">${ms('search')}<span id="qtxt"></span><button class="sclear focusable" data-act="sclear" data-t="search" aria-label="Limpiar" hidden>${ms('close')}</button></h1>` :
-        `<div class="search">${sfield('q', S.q, 'search', 'Encuentra películas, series y más')}<button class="fbtn focusable" data-act="filter" aria-label="Filtrar por género">${ms('tune')}<span id="ftxt">Filtrar</span></button></div><div class="fpanel" id="fpanel" hidden>${gbtns}</div>`) +
+        `<div class="search">${sfield('q', S.q, 'search', 'Encuentra...')}<button class="fbtn focusable" data-act="filter" aria-label="Filtrar por género">${ms('tune')}<span id="ftxt">Filtrar</span></button></div><div class="fpanel" id="fpanel" hidden>${gbtns}</div>`) +
       `<div id="res"></div></div></section>`;
     const q = $('#q');
     if (q) { q.addEventListener('input', () => { S.q = q.value; paintSearch(); }); if (!isTouch()) q.focus({ preventScroll: true }); }
@@ -466,7 +466,7 @@
   if (vkMQ.addEventListener) vkMQ.addEventListener('change', onVk); else if (vkMQ.addListener) vkMQ.addListener(onVk);
 
   function renderList() {
-    view.innerHTML = `<section class="page"><div class="search">${sfield('lq', S.lq, 'list', 'Buscar en mi lista')}</div><div id="lres"></div></section>`;
+    view.innerHTML = `<section class="page"><div class="search">${sfield('lq', S.lq, 'list', 'Buscar en mi lista...')}</div><div id="lres"></div></section>`;
     const q = $('#lq'); q.addEventListener('input', () => { S.lq = q.value; paintList(); });
     paintList();
   }
