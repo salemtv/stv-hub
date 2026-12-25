@@ -356,7 +356,7 @@ html{touch-action:manipulation}
   .s2,.detail .s2{background:linear-gradient(0deg,var(--bg) 0%,var(--bg) 50%,rgba(9,11,19,.85) 56%,rgba(9,11,19,0) 80%)}
   .hero-info{top:5vh;width:calc(100vw - var(--left) - var(--pad))}
   .logo-box{height:min(14vh,26vw)}
-  .logo-box .logo{max-width:min(45vw,34rem)}/*60vw*/
+  .logo-box .logo{max-width:min(60vw,34rem)}
   .d-top{width:calc(100vw - var(--left) - var(--pad));padding-right:0}
   .d-top .logo-box{height:min(11vh,22vw)}
 }
