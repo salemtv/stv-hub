@@ -1,27 +1,5 @@
-/* Inicio: fondo especial SOLO en la categoría 2 */
-body[data-view="home"] .rows-stack .row:nth-child(2){
-  position:relative;
-  isolation:isolate;                 /* mantiene el fondo detrás del contenido de la fila */
-}
+#res {margin-top: 1rem}
 
-/* La imagen de fondo, con su opacidad */
-body[data-view="home"] .rows-stack .row:nth-child(2)::before{
-  content:"";
-  position:absolute; top:0; right:0; bottom:0; left:0;
-  z-index:-1; pointer-events:none;
-  background:url("https://i.pinimg.com/736x/0f/1a/35/0f1a35e9d7d23e613cc3ed62a547964c.jpg") center/cover no-repeat;
-  opacity:.35;                       /* sube o baja para más o menos fondo */
-}
-
-/* Sombras en los bordes: tapan el corte de la imagen */
-body[data-view="home"] .rows-stack .row:nth-child(2)::after{
-  content:"";
-  position:absolute; top:0; right:0; bottom:0; left:0;
-  z-index:-1; pointer-events:none;
-  background:
-    linear-gradient(to bottom, var(--bg) 0, rgba(9,11,19,0) 30%, rgba(9,11,19,0) 70%, var(--bg) 100%),
-    linear-gradient(to right,  var(--bg) 0, rgba(9,11,19,0) 15%, rgba(9,11,19,0) 85%, var(--bg) 100%);
-}
 /**/
 :root{
   --bg:#090b13; --accent:#7d6df0; --fg:#fff; --mut:#d3d6e0;
