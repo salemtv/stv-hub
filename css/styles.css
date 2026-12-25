@@ -63,7 +63,7 @@ body.kb .nav:focus,body.kb .logo-btn:focus{background:rgba(255,255,255,.22);colo
 .ad{border:.12rem solid currentColor;border-radius:.2rem;padding:0 .3rem;font-weight:800;font-size:.85rem}
 .overview{font-size:1.2rem;line-height:1.40;margin-top:.9rem;max-width:36em;color:#f1f2f7}
 .hero-info .overview{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-@media (max-height:800px){.logo{max-height:14vh}.hero-info .overview{-webkit-line-clamp:2}}
+@media (max-height:520px){.logo{max-height:14vh}.hero-info .overview{-webkit-line-clamp:2}}
 
 /* ---------- Filas ---------- */
 .row h2{height:2.2rem;line-height:2.2rem;padding:0 var(--pad) 0 var(--left);font-size:1.3rem;font-weight:700;margin:0}
@@ -319,7 +319,7 @@ body.kb .fbtn:focus{outline:.16rem solid #fff;outline-offset:.14rem}
 
 
 /* Héroe con foco: más contenido */
-.hero-info .overview.ov4{-webkit-line-clamp:4;min-height:calc(4*1.4*1.1rem);font-size:1.2rem;line-height:1.4}
+.hero-info .overview.ov4{-webkit-line-clamp:3;min-height:calc(4*1.4*1.1rem);font-size:1.2rem;line-height:1.4}
 .hgenres{display:flex;flex-wrap:wrap;gap:.5rem}
 .hgenres span{padding:.3rem .9rem;border-radius:3rem;border:0;background:rgba(255,255,255,.15);font-weight:600;font-size:.95rem}
 .score{font-weight:700}
@@ -356,7 +356,7 @@ html{touch-action:manipulation}
   .s2,.detail .s2{background:linear-gradient(0deg,var(--bg) 0%,var(--bg) 50%,rgba(9,11,19,.85) 56%,rgba(9,11,19,0) 80%)}
   .hero-info{top:5vh;width:calc(100vw - var(--left) - var(--pad))}
   .logo-box{height:min(14vh,26vw)}
-  .logo-box .logo{max-width:min(60vw,34rem)}
+  .logo-box .logo{max-width:min(40vw,34rem)}/*60vw*/
   .d-top{width:calc(100vw - var(--left) - var(--pad));padding-right:0}
   .d-top .logo-box{height:min(11vh,22vw)}
 }
@@ -379,7 +379,7 @@ img{-webkit-user-drag:none;user-drag:none}
 .hero-info .logo-box{height:auto;margin:0;align-items:flex-end}
 .hero-info .label{margin:0;min-height:0;display:flex;align-items:center}
 .hero-info .meta{margin:0;min-height:0;flex-wrap:nowrap;align-items:center}
-.hero-info .overview,.hero-info .overview.ov4{margin:0;min-height:0;font-size:1.1rem;line-height:1.4;-webkit-line-clamp:4}
+.hero-info .overview,.hero-info .overview.ov4{margin:0;min-height:0;font-size:1.1rem;line-height:1.4;-webkit-line-clamp:3}
 .hero-info .hero-cta{margin:0!important;min-height:0;align-items:center}
 .hstats{display:flex;align-items:center;gap:1rem;font-weight:700;font-size:1.05rem;white-space:nowrap}
 .hstats .age{border:.1rem solid rgba(255,255,255,.8);border-radius:.25rem;padding:.05rem .5rem}
