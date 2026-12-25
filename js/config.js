@@ -9,10 +9,10 @@ window.APP_CONFIG = {
   //   false = desactivado: el PANEL de reproducción se mantiene igual (flecha atrás, clasificación, título, botón refrescar)
   //           y el video externo se muestra incrustado tal cual, SIN controles propios ni icono de carga propio
   //           (así no se duplican con los del reproductor que trae la URL externa).
-  PLAYER_ENABLED: true,
+  PLAYER_ENABLED: false,
 
   // Pega aquí tu API Key v3 (32 caracteres) o tu "Read Access Token" v4 (empieza con eyJ...)
-  TMDB_AUTH: '',
+  TMDB_AUTH: 'eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJmZTQ2NGFmMjJmYTZhNTcxOWI5YWU2ZjUzZDc2ZTViZCIsIm5iZiI6MTc5NDI1MTM0Ny40Nywic3ViIjoiNmFmMjFhNTNlZTQyMTJkZDIyZjhmYzdjIiwic2NvcGVzIjpbImFwaV9yZWFkIl0sInZlcnNpb24iOjF9.ljq_c5qny8SMmGewfQC4km1G_dL9AgPKBF6ER6kQsBs',
 
   // Se usa solo cuando no hay dato en español MX, español ES ni inglés: no se muestra nada.
   // Países para la clasificación por edad, en orden de prioridad.
