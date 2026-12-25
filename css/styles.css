@@ -27,7 +27,7 @@ img{display:block}
 /* ---------- Rail ---------- */
 #rail{position:fixed;z-index:40;left:0;top:0;bottom:0;width:var(--rail);display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(90deg,rgba(7,9,16,.9),rgba(7,9,16,0))}
 body[data-view="play"] #rail{display:none}
-.logo-btn{margin-top:calc(0.5rem + env(safe-area-inset-top))!important;width:3.2rem;height:3.2rem;border-radius:50%;display:grid;place-items:center;transition:background .15s}
+.logo-btn{margin-top:calc(0rem + env(safe-area-inset-top))!important;width:3.2rem;height:3.2rem;border-radius:50%;display:grid;place-items:center;transition:background .15s}
 .logo-btn.spin img{animation:pulse 1s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(.8);opacity:.55}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -143,11 +143,11 @@ body.kb .ep:focus .ep-img{outline:.2rem solid #fff;outline-offset:.2rem}
 
 /* ---------- Búsqueda / Mi lista ---------- */
 .page{position:relative;z-index:5;padding:1.1rem var(--pad) 3rem var(--left);min-height:100vh}
-.page-title{font-size:2rem;font-weight:800;margin-bottom:0;}
+.page-title{font-size:1.2rem;font-weight:800;margin-bottom:0;}
 .search input{width:min(42rem,100%);padding:.9rem 1.3rem;border-radius:.6rem;border:.14rem solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:1.2rem}
 .search input::placeholder{color:#9aa0b4}
 .search input:focus{border-color:#fff;outline:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--card-w)*.95),1fr));gap:1.1rem;margin-top:1.6rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--card-w)*.95),1fr));gap:1rem;margin-top:1rem}
 .grid .card{width:auto;flex:none}
 .empty{margin-top:1.5rem;color:var(--mut);font-size:1.1rem;max-width:34em;line-height:1.5}
 .glist{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
@@ -310,7 +310,7 @@ body.kb .fbtn:focus{outline:.16rem solid #fff;outline-offset:.14rem}
 /* Botón atrás "pro" (PC / TV / tablet grande): junto a los botones del detalle y al título de "Ver todo" */
 .pro-back{display:none;}/*border:.12rem solid rgba(255,255,255,.35)*/
  .pro-back{display:grid} 
-.page-head{display:flex;align-items:center;gap:1rem}
+.page-head{display:flex;align-items:center;gap:1rem;position:sticky;top:calc(0rem + env(safe-area-inset-top));z-index:99;background:var(--bg);padding:0.5rem 0;}
 .page-head .s-sub{margin:0}
 /* Espacio para que el borde blanco no se corte (overflow) */
 .d-full{padding:.6rem;margin:-.6rem}
