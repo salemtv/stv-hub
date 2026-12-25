@@ -477,7 +477,7 @@
     const list = t ? all.filter(x => norm([x.title, x.genres.join(' '), x.year].join(' ')).includes(t)) : all;
     const c = $('.sclear[data-t="list"]'); if (c) c.hidden = !S.lq;
     res.innerHTML = list.length ? `<div class="grid">${list.map(x => card(x)).join('')}</div>` :
-      `<p class="empty">${all.length ? 'Sin resultados en tu lista.' : 'Aún no agregas nada. Abre un título y toca + para guardarlo aquí.'}</p>`;
+      `<p class="empty">${all.length ? 'Sin resultados en tu lista.' : 'Abre un título y toca + para guardarlo aquí'}</p>`;
   }
 
   /* ---------- Router ---------- */
