@@ -204,6 +204,7 @@
   }
   function heroHtml(it, preview) {
     const l = labelOf(it), n = S.slides.length;
+    const lab = l ? `<span class="label">${esc(l)}</span>` : '';   // sin contenido no se dibuja nada
     const gen = it.genres[0] ? `<span class="h-genres">${esc(it.genres[0])}</span>` : '';
     let bottom;
     if (preview) {
@@ -211,12 +212,12 @@
       if (it.rating) st.push(`<span class="age">${esc(it.rating)}</span>`);
       if (it.vote > 0) st.push(`<span class="score">★ ${it.vote.toFixed(1)}</span>`);
       if (it.votes > 0) st.push(`<span class="votes">${it.votes.toLocaleString('es-MX')} votos</span>`);
-      bottom = `<div class="hero-cta"><div class="hstats">${st.join('')}</div></div>`;
+      bottom = `<div class="hero-cta"><div class="hstats">${lab}${st.join('')}</div></div>`;
     } else {
       bottom = `<div class="hero-cta"><a class="btn primary focusable hero-btn" href="#/t/${encodeURIComponent(it.id)}">${ms('info')}<span>Ver Detalle</span></a>` +
         (n > 1 ? `<div class="dots">${S.slides.map((x, i) => `<button class="dot${i === S.si ? ' on' : ''}" data-act="slide" data-i="${i}" aria-label="Diapositiva ${i + 1}"></button>`).join('')}</div>` : '') + '</div>';
     }
-    return `<div class="label">${l ? esc(l) : ''}</div>` + titleBlock(it) + `<div class="meta">${meta(it, !!preview, !!preview)}${gen}</div>` +
+    return titleBlock(it) + `<div class="meta">${preview ? '' : lab}${meta(it, !!preview, !!preview)}${gen}</div>` +
       `<p class="overview">${esc(it.overview)}</p>` + bottom;
   }
   function showSlide(i, fromUser) {
