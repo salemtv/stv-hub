@@ -257,7 +257,7 @@ html,*{scrollbar-width:none;-ms-overflow-style:none}
 
 /* Tamaños estables (el contenido cambia, los tamaños no) */
 .logo-box{height:14vh;display:flex;align-items:flex-end;margin-bottom:1rem!important}
-.logo-box .logo{max-height:100%;max-width:min(20vw,34rem)}/*30vw*/
+.logo-box .logo{max-height:100%;max-width:min(25vw,34rem)}/*30vw*/
 .logo-box .title{font-size:2.6rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ep-t{min-height:1.4em}.ep-m{min-height:1.2em}.ep-o{min-height:2.6em}
 .chtile{flex-direction:column;gap:.8rem}
@@ -363,7 +363,7 @@ html{touch-action:manipulation}
   .s2,.detail .s2{background:linear-gradient(0deg,var(--bg) 0%,var(--bg) 50%,rgba(9,11,19,.85) 56%,rgba(9,11,19,0) 80%)}
   .hero-info{top:5vh;width:calc(100vw - var(--left) - var(--pad))}
   .logo-box{height:min(14vh,26vw)}
-  .logo-box .logo{max-width:min(40vw,34rem)}/*60vw*/
+  .logo-box .logo{max-width:min(45vw,34rem)}/*60vw*/
   .d-top{width:calc(100vw - var(--left) - var(--pad));padding-right:0}
   .d-top .logo-box{height:min(11vh,22vw)}
 }
