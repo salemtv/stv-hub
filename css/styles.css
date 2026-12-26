@@ -72,7 +72,7 @@ body.kb .nav:focus,body.kb .logo-btn:focus{background:rgba(255,255,255,.22);colo
 .detail .s2{background:linear-gradient(0deg,var(--bg) 0%,rgba(9,11,19,0) 40%)}
 
 /* ---------- 5. Carrusel (héroe): pegado a .rows y creciendo de abajo hacia arriba; casillas de tamaño fijo ---------- */
-.hero-info{position:fixed;z-index:4;left:var(--left);width:min(46vw,60rem);bottom:calc(var(--row-h)*var(--rows-n,1) + 2.6rem + .8rem);display:flex;flex-direction:column;justify-content:flex-end;gap:.45rem;pointer-events:auto;text-shadow:0 .1rem .8rem rgba(0,0,0,.55)}
+.hero-info{position:fixed;z-index:4;left:var(--left);width:min(46vw,60rem);bottom:calc(var(--row-h)*var(--rows-n,1) + 2.6rem + 1rem);display:flex;flex-direction:column;justify-content:flex-end;gap:.45rem;pointer-events:auto;text-shadow:0 .1rem .8rem rgba(0,0,0,.55)}
 .hero-info.in{animation:fade .5s ease}
 .hero-info>*{flex:none;min-width:0;overflow:hidden}
 .hero-info .logo-box{height:14vh;margin:0}
