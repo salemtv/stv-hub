@@ -450,7 +450,7 @@ img{-webkit-user-drag:none;user-drag:none}
 .hero-info{overflow:visible}
 .hero-info>.hero-cta{overflow:visible}
 /* 6) género dentro de .meta: el carrusel queda con 5 casillas */
-.hero-info{grid-template-rows:minmax(0,2.2fr) 1.7rem 5.3rem minmax(0,1fr) 0rem;margin-top: 1.5rem;}
+.hero-info{grid-template-rows:minmax(0,2.2fr) 1.7rem 5.3rem minmax(0,1fr) 0rem;margin-top: 2.5rem;}
 .meta .h-genres{font-size:inherit;font-weight:600;letter-spacing:normal;text-transform:none;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 /* 4) recorte de texto exacto (la altura máxima la fija app.js según las líneas configuradas) */
 .hero-info .overview{align-self:start}
