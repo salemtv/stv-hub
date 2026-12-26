@@ -78,7 +78,7 @@ body.kb .nav:focus,body.kb .logo-btn:focus{background:rgba(255,255,255,.22);colo
 .hero-info .logo-box{height:14vh;margin:0}
 .hero-info .meta{height:2rem;margin:0;flex-wrap:nowrap}
 .hero-info .overview{--ol:3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--ol);height:calc(var(--ol)*1.4*1.1rem);margin:0;font-size:1.1rem;line-height:1.4}
-.hero-info .hero-cta{margin-top: 0.5rem!important;height:3.6rem;margin:0;overflow:visible}
+.hero-info .hero-cta{margin-top: 0.4rem!important;height:3.6rem;margin:0;overflow:visible}
 .hero-cta{display:flex;align-items:center;gap:1.4rem}
 .dots{display:flex;align-items:center;gap:.45rem}
 .dot{width:.55rem;height:.55rem;padding:0;border-radius:1rem;background:rgba(255,255,255,.35);transition:width .25s,background .25s}
