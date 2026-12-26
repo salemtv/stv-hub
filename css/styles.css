@@ -388,7 +388,7 @@ img{-webkit-user-drag:none;user-drag:none}
 .hero-info .label{margin:0;min-height:0;display:flex;align-items:center}
 .hero-info .meta{margin:0;min-height:0;flex-wrap:nowrap;align-items:center}
 .hero-info .overview,.hero-info .overview.ov4{margin:0;min-height:0;font-size:1.1rem;line-height:1.4;-webkit-line-clamp:3}
-.hero-info .hero-cta{margin:0!important;min-height:0;align-items:center}
+.hero-info .hero-cta{margin:0!important;min-height:0;align-items:center;max-height:fit-content;}
 .hstats{display:flex;align-items:center;gap:1rem;font-weight:700;font-size:1.05rem;white-space:nowrap}
 .hstats .age{border:.1rem solid rgba(255,255,255,.8);border-radius:.25rem;padding:.05rem .5rem}
 .hstats .votes{color:var(--mut);font-weight:600}
