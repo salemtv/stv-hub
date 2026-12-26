@@ -382,7 +382,7 @@ img{-webkit-user-drag:none;user-drag:none}
 .card.sel{outline:.2rem solid #fff;outline-offset:.24rem}
 
 /* Carrusel (héroe) con casillas de tamaño fijo: nada depende del contenido */
-.hero-info{display:grid;grid-template-rows:1.8rem minmax(0,1.2fr) 1.7rem 2.3rem minmax(0,1fr) 3.6rem;overflow:hidden}
+.hero-info{display:grid;grid-template-rows:1.8rem minmax(0,1.2fr) 1.7rem 2.3rem minmax(0,1fr) 5.6rem;overflow:hidden}
 .hero-info>*{min-width:0;min-height:0;overflow:hidden}
 .hero-info .logo-box{height:auto;margin:0;align-items:flex-end}
 .hero-info .label{margin:0;min-height:0;display:flex;align-items:center}
@@ -451,7 +451,7 @@ img{-webkit-user-drag:none;user-drag:none}
 .hero-info{overflow:visible}
 .hero-info>.hero-cta{overflow:visible}
 /* 6) género dentro de .meta: el carrusel queda con 5 casillas */
-.hero-info{grid-template-rows:minmax(0,1.2fr) 1.7rem 2.3rem minmax(0,1fr) 3.6rem}
+.hero-info{grid-template-rows:minmax(0,1.2fr) 1.7rem 2.3rem minmax(0,1fr) 5.6rem}
 .meta .h-genres{font-size:inherit;font-weight:600;letter-spacing:normal;text-transform:none;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 /* 4) recorte de texto exacto (la altura máxima la fija app.js según las líneas configuradas) */
 .hero-info .overview{align-self:start}
