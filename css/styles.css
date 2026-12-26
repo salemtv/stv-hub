@@ -102,7 +102,7 @@ body.kb .nav:focus,body.kb .logo-btn:focus{background:rgba(255,255,255,.22);colo
 .age{font-weight:600}
 .ad{border:.12rem solid currentColor;border-radius:.2rem;padding:0 .3rem;font-weight:800;font-size:.85rem}
 .score{font-weight:700}
-.label{text-transform:uppercase;flex:none;display:inline-flex;align-items:center;height:1.5rem;padding:0 .6rem;border-radius:.3rem;background:#eceef4;color:#10121c;font-size:.9rem;font-weight:700;text-shadow:none;white-space:nowrap}
+.label{text-transform:uppercase;flex:none;display:inline-flex;align-items:center;height:1.5rem;padding:0 .6rem;border-radius:.3rem;background:#eceef4;color:#10121c;font-size:.8rem;font-weight:700;text-shadow:none;white-space:nowrap}
 .overview{font-size:1.2rem;line-height:1.4;margin-top:.9rem;max-width:36em;color:#f1f2f7}
 .votes-line{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1rem;margin-top:.8rem;font-weight:700;font-size:1.05rem}
 .votes-line .votes{color:var(--mut);font-weight:600}
