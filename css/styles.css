@@ -92,7 +92,7 @@ body.kb .nav:focus,body.kb .logo-btn:focus{background:rgba(255,255,255,.22);colo
 .hero-x .ms{font-size:1.8rem}
 
 /* Piezas de texto compartidas (carrusel, detalle) */
-.logo-box{display:flex;align-items:flex-end;margin-bottom:.5rem}
+.logo-box{display:flex;align-items:flex-end;margin-bottom:.8rem}
 .logo-box .logo{max-width:min(30vw,34rem);max-height:100%;width:auto;height:auto;object-fit:contain;object-position:left;filter:drop-shadow(0 .2rem .6rem rgba(0,0,0,.5))}
 .title{font-weight:800;line-height:1.05;letter-spacing:-.01em}
 .logo-box .title{font-size:2.6rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
