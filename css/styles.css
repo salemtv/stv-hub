@@ -202,7 +202,7 @@ body.kb .p-seek:focus{outline:.16rem solid #fff;outline-offset:.2rem;border-radi
 #boot.off{opacity:0;pointer-events:none;visibility:hidden}
 .boot-in{width:min(28rem,82vw)}
 #bootLogo{width:5rem;height:5rem;margin:0 auto 1.4rem;animation:pulse 1.6s ease-in-out infinite}
-#bootText{font-size:1rem;color:var(--mut);min-height:1.6em}
+#bootText{font-size:1.1rem;color:var(--mut);min-height:1.6em}
 .bar{height:.35rem;border-radius:1rem;background:rgba(255,255,255,.15);overflow:hidden;margin-top:1rem}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#22d3ee);transition:width .3s}
 #bootRetry{margin-top:1.4rem}
@@ -240,7 +240,7 @@ html,*{scrollbar-width:none;-ms-overflow-style:none}
 
 /* Carrusel manual */
 .hero-info{pointer-events:auto}
-.hero-cta{display:flex;align-items:center;gap:1.4rem;margin-top:1.5rem!important;}
+.hero-cta{display:flex;align-items:center;gap:1.4rem;}
 .dots{display:flex;align-items:center;gap:.45rem}
 .dot{width:.55rem;height:.55rem;padding:0;border-radius:1rem;background:rgba(255,255,255,.35);transition:width .25s,background .25s}
 .dot.on{width:1.5rem;background:#fff}
@@ -257,7 +257,7 @@ html,*{scrollbar-width:none;-ms-overflow-style:none}
 .search-page .track{margin-left:0;padding-left:0;scroll-padding-left:0}
 
 /* Tamaños estables (el contenido cambia, los tamaños no) */
-.logo-box{height:14vh;display:flex;align-items:flex-end;margin-bottom:.5rem!important;margin-top:1rem!important;}
+.logo-box{height:14vh;display:flex;align-items:flex-end;margin-top:1.5rem!important}
 .logo-box .logo{max-height:100%;max-width:min(30vw,34rem)}
 .logo-box .title{font-size:2.6rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ep-t{min-height:1.4em}.ep-m{min-height:1.2em}.ep-o{min-height:2.6em}
@@ -269,7 +269,7 @@ html,*{scrollbar-width:none;-ms-overflow-style:none}
 
   body[data-view="canales"]{overflow:hidden;height:100vh}
   .browse .bgimg{left:0;right:auto;width:100%;height:100%;object-position:50% 20%}/*height80% y object70%*/
-  .hero-info{display:flex;flex-direction:column;height:max(12rem,calc(91vh - var(--row-h)*var(--rows-n,1) - 3.8rem))}
+  .hero-info{display:flex;flex-direction:column;height:max(12rem,calc(94vh - var(--row-h)*var(--rows-n,1) - 4rem))}
   .hero-info .label{min-height:0.5rem}
   .hero-info .meta{min-height:2rem}
   .hero-info .overview{min-height:calc(3*1.45*1.2rem)}
@@ -336,7 +336,7 @@ body.kb .fbtn:focus{outline:.16rem solid #fff;outline-offset:.14rem}
 :root{--accent:#fff}
 #boot{background:#000}
 #bootLogo{width:6rem;height:6rem}
-#bootText{letter-spacing:.02em}
+#bootText{color:#8f8f8f;letter-spacing:.02em}
 .bar{background:rgba(255,255,255,.12)}
 .bar i{background:#fff}
 
@@ -364,7 +364,7 @@ html{touch-action:manipulation}
   .s2,.detail .s2{background:linear-gradient(0deg,var(--bg) 0%,var(--bg) 50%,rgba(9,11,19,.85) 56%,rgba(9,11,19,0) 80%)}
   .hero-info{top:5vh;width:calc(100vw - var(--left) - var(--pad))}
   .logo-box{height:min(14vh,26vw)}
-  .logo-box .logo{max-width:min(45vw,34rem)}/*60vw*/
+  .logo-box .logo{max-width:min(50vw,34rem)}/*60vw*/
   .d-top{width:calc(100vw - var(--left) - var(--pad));padding-right:0}
   .d-top .logo-box{height:min(11vh,22vw)}
 }
@@ -382,13 +382,13 @@ img{-webkit-user-drag:none;user-drag:none}
 .card.sel{outline:.2rem solid #fff;outline-offset:.24rem}
 
 /* Carrusel (héroe) con casillas de tamaño fijo: nada depende del contenido */
-.hero-info{display:grid;grid-template-rows:1.8rem minmax(0,1.2fr) 1.7rem 2.3rem minmax(0,1fr) 5.6rem;overflow:hidden}
+.hero-info{display:grid;grid-template-rows:1.8rem minmax(0,2fr) 1.7rem 2.3rem minmax(0,1fr) 3.6rem;overflow:hidden}
 .hero-info>*{min-width:0;min-height:0;overflow:hidden}
 .hero-info .logo-box{height:auto;margin:0;align-items:flex-end}
 .hero-info .label{margin:0;min-height:0;display:flex;align-items:center}
 .hero-info .meta{margin:0;min-height:0;flex-wrap:nowrap;align-items:center}
 .hero-info .overview,.hero-info .overview.ov4{margin:0;min-height:0;font-size:1.1rem;line-height:1.4;-webkit-line-clamp:3}
-.hero-info .hero-cta{margin:0!important;min-height:0;align-items:center;max-height:fit-content;}
+.hero-info .hero-cta{margin:0!important;min-height:0;align-items:center}
 .hstats{display:flex;align-items:center;gap:1rem;font-weight:700;font-size:1.05rem;white-space:nowrap}
 .hstats .age{border:.1rem solid rgba(255,255,255,.8);border-radius:.25rem;padding:.05rem .5rem}
 .hstats .votes{color:var(--mut);font-weight:600}
@@ -451,7 +451,7 @@ img{-webkit-user-drag:none;user-drag:none}
 .hero-info{overflow:visible}
 .hero-info>.hero-cta{overflow:visible}
 /* 6) género dentro de .meta: el carrusel queda con 5 casillas */
-.hero-info{grid-template-rows:minmax(0,1.2fr) 1.7rem 2.3rem minmax(0,1fr) 5.6rem}
+.hero-info{grid-template-rows:minmax(0,1.2fr) 1.7rem 2.3rem minmax(0,1fr) 3.6rem}
 .meta .h-genres{font-size:inherit;font-weight:600;letter-spacing:normal;text-transform:none;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 /* 4) recorte de texto exacto (la altura máxima la fija app.js según las líneas configuradas) */
 .hero-info .overview{align-self:start}
