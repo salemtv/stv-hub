@@ -257,7 +257,7 @@ html,*{scrollbar-width:none;-ms-overflow-style:none}
 .search-page .track{margin-left:0;padding-left:0;scroll-padding-left:0}
 
 /* Tamaños estables (el contenido cambia, los tamaños no) */
-.logo-box{height:14vh;display:flex;align-items:flex-end;margin-top:1.5rem!important}
+.logo-box{height:14vh;display:flex;align-items:flex-end;margin-bottom:1rem!important}
 .logo-box .logo{max-height:100%;max-width:min(20vw,34rem)}/*30vw*/
 .logo-box .title{font-size:2.6rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ep-t{min-height:1.4em}.ep-m{min-height:1.2em}.ep-o{min-height:2.6em}
