@@ -11,9 +11,13 @@
 }
 @media (max-width:1399px){:root{--cards:6.3}}
 @media (max-width:1023px){:root{--cards:4.5}}
-@media (max-width:719px){:root{--cards:3.2;--gap:.6rem}}
+@media (max-width:719px){:root{--cards:2.8;--gap:.6rem}}
 
-
+@media (max-width:719px){
+  .browse .rows {
+    height: calc(var(--row-h) * var(--rows-n, 1) + 3.6rem;
+  }
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:clamp(12px,.70vw + 4px,30px);background:var(--bg);color:var(--fg);-webkit-tap-highlight-color:transparent}
 body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:500;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
