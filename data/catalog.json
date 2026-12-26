@@ -26,7 +26,7 @@
 },
 {
 "title": "Próximos lanzamientos",
-"top10": true,
+"top10": false,
 "items": [
 "tt21357150",
 "tt31378509",
@@ -43,11 +43,16 @@
 "tt22084616",
 "tt32612507",
 "tt17490712",
+"tt31170389",
+"tt32393988"
 ]
 },
 {
-"title": "Solo para ti",
+"title": "La magia nos acompaña",
 "items": [
+"tt1756855",
+"tt29355505",
+"tt27419466",
 "tt0898266",
 "tt0116695",
 "tt3581920",
