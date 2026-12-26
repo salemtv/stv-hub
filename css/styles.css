@@ -269,7 +269,7 @@ html,*{scrollbar-width:none;-ms-overflow-style:none}
 
   body[data-view="canales"]{overflow:hidden;height:100vh}
   .browse .bgimg{left:0;right:auto;width:100%;height:100%;object-position:50% 20%}/*height80% y object70%*/
-  .hero-info{display:flex;flex-direction:column;height:max(12rem,calc(94vh - var(--row-h)*var(--rows-n,1) - 4rem))}
+  .hero-info{display:flex;flex-direction:column;height:max(12rem,calc(88vh - var(--row-h)*var(--rows-n,1) - 3rem))}
   .hero-info .label{min-height:0.5rem}
   .hero-info .meta{min-height:2rem}
   .hero-info .overview{min-height:calc(3*1.45*1.2rem)}
@@ -451,7 +451,7 @@ img{-webkit-user-drag:none;user-drag:none}
 .hero-info{overflow:visible}
 .hero-info>.hero-cta{overflow:visible}
 /* 6) género dentro de .meta: el carrusel queda con 5 casillas */
-.hero-info{grid-template-rows:minmax(0,1.2fr) 1.7rem 2.3rem minmax(0,1fr) 3.6rem}
+.hero-info{grid-template-rows:minmax(0,2.2fr) 1.7rem 2.3rem minmax(0,1fr) 3.6rem}
 .meta .h-genres{font-size:inherit;font-weight:600;letter-spacing:normal;text-transform:none;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 /* 4) recorte de texto exacto (la altura máxima la fija app.js según las líneas configuradas) */
 .hero-info .overview{align-self:start}
